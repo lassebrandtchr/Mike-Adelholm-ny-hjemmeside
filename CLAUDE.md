@@ -37,10 +37,15 @@ bordeaux = EmCare. Styrke- og Smerter-siden farver tokens om i deres `data-page-
 (blokken "Univers"), så hele siden skifter univers — ret farverne dér. Forsidens
 vej-kort er fyldt blå/grøn. Hover-løft og lysende kant er tilladt; uendelige
 animationer, glans-løkker, kornfilter og parallax er det ikke.
-Highlight-ordet i hver h1 har klassen `.ma-hl` (Cormorant Garamond kursiv, almindelige
-bogstaver — Lasses valg 2026-11-19, erstatter august-beslutningen om Archivo kursiv) — brug den på nye sider. Forsidens "Tilgang" er en trin-rejse
-(`.ma-journey` i index.html's data-page-css): nittede, let skæve kort og en stiplet
-sti, der tegner sig én gang (data-draw på en <mask>-sti, se site.js).
+**Highlight-ordet i hver h1 er samme fede Archivo-versaler som resten af
+overskriften, kun i accentfarven** (`<span style="color:var(--copper-150-text)">`).
+Låst: EB Garamond (2026-08-25) og Cormorant Garamond kursiv (2026-11-19) er begge
+prøvet og fjernet — ingen kursiv eller serif. Forsidens "Tilgang" er en trin-rejse
+(`.ma-journey` i index.html's data-page-css): nittede, let skæve kort med fede
+Archivo-tal og en stiplet sti, der tegner sig én gang (data-draw på en <mask>-sti,
+se site.js). Forsidens "Erfaring" er to spor (`.ma-cred`): Klinikken (grøn) og
+Under stangen (blå), hvert med ét fremhævet kort med et rigtigt tal (2018 / 6 år)
+og ikonet som stort vandmærke. Nye tal kræver bekræftede fakta.
 
 ## Værktøjer i tools/
 `build-meta.py` (head, tokens/bundle.css, sitemap.xml, robots.txt — idempotent) ·

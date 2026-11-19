@@ -216,19 +216,3 @@ footer .ma-book--rolig:hover{color:#f3ead9;background:rgba(255,255,255,.08);bord
 @media (prefers-reduced-motion:reduce){
   .ma-book:active{transform:none;}
 }
-
-/* ═══ Highlight-ord i overskrifter (.ma-hl) ═══
-   Det farvede stykke af en h1 står i Cormorant Garamond kursiv med
-   almindelige bogstaver — en skrå, elegant modvægt til de fede Archivo-
-   versaler. Garamond har små bogstaver og lav x-højde, så den skaleres op
-   for at stå i højde med versalerne ved siden af. */
-.ma-hl{
-  font-family:'Cormorant Garamond',Garamond,'Times New Roman',serif;
-  font-style:italic;
-  font-weight:600;
-  text-transform:none;
-  letter-spacing:-.005em;
-  font-size:1.28em;
-  line-height:.9;
-  padding-right:.08em;   /* kursiven hælder ud over sin egen kant */
-}

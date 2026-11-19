@@ -56,7 +56,6 @@ TOKEN_CSS = [
 PRELOAD_FONTS = [
     f"{DS}/assets/fonts/Archivo-latin.woff2",
     f"{DS}/assets/fonts/HankenGrotesk-latin.woff2",
-    f"{DS}/assets/fonts/CormorantGaramond-italic-latin.woff2",  # highlight-ordet i h1 (.ma-hl)
 ]
 
 # Kun samme-origin-ressourcer indlæses. 'unsafe-eval' er nødvendig, fordi
