@@ -10,22 +10,6 @@
 <link rel="stylesheet" href="_ds/mike-adelholm-design-system-675d4354-f3e6-4d20-81c6-e6bff42594f8/tokens/bundle.css">
 <style>x-dc{display:none}</style>
 <style data-page-css>html,body{background:#080706;}
-
-  /* ═══ Bronzeplade-kort ═══
-     Samme bronze som CTA-knappen. Markeret med data-bronze frem for via
-     style-strengen, fordi dc-runtimet omskriver style-attributten gennem
-     React (#f5c693 bliver til rgb(245, 198, 147)). */
-  [data-bronze],[data-bronze] *{color:#1c1107!important}
-  [data-bronze]{
-    border-color:rgba(28,17,7,.24)!important;
-    box-shadow:inset 0 1px 0 rgba(255,255,255,.5),0 26px 54px -30px rgba(0,0,0,.85)!important;
-  }
-  [data-bronze] svg{stroke:#1c1107!important}
-  /* Moerke ikonfliser paa pladen beholder deres bronzefarvede ikon */
-  [data-bronze] [data-tile] svg{stroke:#f3c79b!important}
-  /* I lyst tema bliver ink-700/850 (fliseflaen) lyse sandtoner, saa den champagnefarvede ikon-streg ovenfor bliver usynlig -- tving den moerk der. */
-  :root[data-theme="light"] [data-bronze] [data-tile] svg{stroke:var(--ink-650)!important}
-  [data-bronze] [data-tile]{border-color:rgba(28,17,7,.3)!important}
 </style>
 <script defer src="vendor/react-18.3.1.production.min.js"></script>
 <script defer src="vendor/react-dom-18.3.1.production.min.js"></script>

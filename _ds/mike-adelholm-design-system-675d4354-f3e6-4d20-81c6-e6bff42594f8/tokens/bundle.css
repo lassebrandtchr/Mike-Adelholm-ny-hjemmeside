@@ -538,19 +538,44 @@ p a:hover, li a:hover, dd a:hover, blockquote a:hover, label span a:hover {
   header a[aria-label="Mike Adelholm — forside"] > span{display:none!important}
 }
 
-/* ═══ Bronzeplade-kort ═══
-   Samme bronze som CTA-knappen. Markeret med data-bronze frem for via
-   style-strengen, fordi dc-runtimet omskriver style-attributten gennem React
-   (#f5c693 bliver til rgb(245, 198, 147)). */
-[data-bronze],[data-bronze] *{color:#1c1107!important}
+/* ═══ Kort (data-bronze) ═══
+   Navnet er historisk: kortene var kobberplader. Kobberet er nu forbeholdt
+   den primære bookingknap og grafen på forsiden (data-plate herunder), så
+   resten af kortene er mørke flader med en kobber-hårstreg. Reglerne er
+   !important, fordi kortene har deres gamle kobberbaggrund i style-
+   attributten, og dc-runtimet omskriver den gennem React. */
 [data-bronze]{
-  border-color:rgba(28,17,7,.24)!important;
-  box-shadow:inset 0 1px 0 rgba(255,255,255,.5),0 26px 54px -30px rgba(0,0,0,.85)!important;
+  background:rgba(var(--glass-rgb),.035)!important;
+  border:1px solid var(--line-copper-16)!important;
+  box-shadow:none!important;
+  color:var(--n-400)!important;
+  transform:none!important;
 }
-[data-bronze] svg{stroke:#1c1107!important}
-/* Mørke ikonfliser på pladen (baggrund altid mørk, uanset tema) beholder deres bronzefarvede ikon i begge temaer */
-[data-bronze] [data-tile] svg{stroke:#f3c79b!important}
-[data-bronze] [data-tile]{border-color:rgba(28,17,7,.3)!important}
+a[data-bronze],details[data-bronze]{transition:background-color .2s var(--ease),border-color .2s var(--ease);}
+a[data-bronze]:hover,a[data-bronze]:focus-visible,details[data-bronze][open]{
+  background:rgba(var(--glass-rgb),.06)!important;
+  border-color:var(--line-copper-30)!important;
+}
+/* Tekst, der var sat mørk til kobberpladen, bliver overskriftsfarve. */
+[data-bronze] [style*="ink-650"]:not([style*="gradient"]){color:var(--bone-050)!important}
+[data-bronze] [data-tile]{
+  background:rgba(var(--glass-rgb),.05)!important;
+  border:1px solid var(--line-copper-22)!important;
+}
+/* Ikoner tegnet med en fast kobbertone følger temaets kobber, så de også
+   står skarpt på lys bund. currentColor- og var()-ikoner er urørte. */
+[data-bronze] svg[stroke^="#"]{stroke:var(--copper-150-text)!important}
+[data-bronze] svg[fill^="#"]{fill:var(--copper-150-text)!important}
+
+/* ═══ Kobberplade (data-plate) ═══
+   Sidens ene rigtige moment: grafen "Styrke udvikles over tid" på forsiden.
+   Samme bronze som den primære knap, med mørk tekst. */
+[data-plate],[data-plate] *{color:var(--ink-650)!important}
+[data-plate]{
+  border-color:rgba(28,17,7,.24)!important;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.5),0 24px 48px -32px rgba(0,0,0,.8)!important;
+}
+[data-plate] svg{stroke:var(--ink-650)!important}
 
 /* ── Pre-render: begge udgaver af navigationen ───────────────────────────────
    tools/prerender.mjs lægger både den brede dok og burgerudgaven ind i den
@@ -566,29 +591,26 @@ p a:hover, li a:hover, dd a:hover, blockquote a:hover, label span a:hover {
    To veje ind til en tid, og de står begge flere steder på sitet:
 
    .ma-book            Kobber. Fører til spørgsmålene på kontaktsiden, hvor
-                       Mike vender tilbage med et forslag til en tid.
-   .ma-book--direkte   Blå — EmCares farve, ikke sidens kobber, så det er
-                       tydeligt, at man forlader sitet. Går direkte til
-                       EmCares bookingportal og en online konsultation.
+                       Mike vender tilbage med et forslag til en tid. Den
+                       eneste kobberknap — den primære handling.
+   .ma-book--direkte   Rolig sekundærknap med ↗. Går direkte til EmCares
+                       bookingportal og en online konsultation. Pilen og
+                       aria-label fortæller, at man forlader sitet.
 
-   Reglerne ligger her frem for i style-attributten, fordi knapperne findes på
-   alle sider og i fragmenterne — og fordi dc-runtimet omskriver style gennem
-   React (#f5c693 bliver til rgb(245, 198, 147)). */
-
-@keyframes maBookSheen{0%{transform:translateX(-130%)}55%,100%{transform:translateX(260%)}}
-@keyframes maBookPolish{0%{background-position:0% 50%}100%{background-position:200% 50%}}
+   Ingen glød, ingen glans-løkker: hover er et lille tonetrin, tryk en lille
+   skalering. Reglerne ligger her, fordi knapperne findes på alle sider og i
+   fragmenterne, og fordi dc-runtimet omskriver style gennem React. */
 
 .ma-book{
   position:relative;
-  overflow:hidden;
   display:inline-flex;
   align-items:center;
   justify-content:center;
   gap:10px;
   min-height:52px;
-  padding:18px 26px;
+  padding:16px 24px;
   border:1px solid transparent;
-  border-radius:15px;
+  border-radius:14px;
   font-family:'Archivo',system-ui,sans-serif;
   font-weight:800;
   font-size:14px;
@@ -598,95 +620,72 @@ p a:hover, li a:hover, dd a:hover, blockquote a:hover, label span a:hover {
   text-decoration:none;
   color:#1c1107;
   background:linear-gradient(135deg,#f5c693,#c98049 55%,#a5612f);
-  box-shadow:0 14px 34px -10px rgba(196,127,71,.7),inset 0 1px 0 rgba(255,255,255,.5);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.45),0 8px 20px -14px rgba(0,0,0,.7);
   cursor:pointer;
-  transition:transform .35s cubic-bezier(.22,.61,.36,1),box-shadow .35s cubic-bezier(.22,.61,.36,1);
+  transition:filter .2s var(--ease),transform .15s var(--ease),background-color .2s var(--ease),border-color .2s var(--ease),color .2s var(--ease);
 }
-/* Teksten skal ligge over glansen, ikke under den. */
-.ma-book > *{position:relative;z-index:1;}
-.ma-book::after{
-  content:"";
-  position:absolute;
-  top:0;
-  left:0;
-  width:40%;
-  height:100%;
-  background:linear-gradient(100deg,transparent,rgba(255,255,255,.5),transparent);
-  animation:maBookSheen 6s ease-in-out infinite;
-  pointer-events:none;
-}
+.ma-book > *{position:relative;}
 .ma-book:hover,
-.ma-book:focus-visible{
-  color:#1c1107;
-  transform:translateY(-3px);
-  box-shadow:0 20px 46px -10px rgba(196,127,71,.85),inset 0 1px 0 rgba(255,255,255,.55);
-}
+.ma-book:focus-visible{color:#1c1107;filter:brightness(1.06);}
+.ma-book:active{transform:scale(.98);}
 .ma-book:focus-visible{outline:2px solid #f3c79b;outline-offset:3px;}
 
-/* ── Direkte booking hos EmCare (blå) ─────────────────────────────────────── */
-.ma-book--direkte{
-  color:#f4f9ff;
-  background:linear-gradient(115deg,#2e6fae 0%,#123f6b 24%,#1d5691 46%,#3f86c9 60%,#14456f 80%,#2e6fae 100%);
-  background-size:220% auto;
-  border-color:rgba(173,214,255,.5);
-  box-shadow:0 16px 40px -12px rgba(48,120,200,.85),inset 0 1px 0 rgba(214,234,255,.34),0 0 0 3px rgba(63,134,201,.14);
-  animation:maBookPolish 9s linear infinite;
-}
-.ma-book--direkte::after{
-  width:26%;
-  background:linear-gradient(100deg,transparent,rgba(226,240,255,.32),transparent);
-  animation:maBookSheen 3.8s cubic-bezier(.45,0,.25,1) infinite;
-}
-.ma-book--direkte:hover,
-.ma-book--direkte:focus-visible{
-  color:#ffffff;
-  box-shadow:0 22px 52px -12px rgba(72,148,228,.95),inset 0 1px 0 rgba(214,234,255,.44),0 0 0 4px rgba(63,134,201,.24);
-}
-.ma-book--direkte:focus-visible{outline:2px solid #a8d3ff;}
-
-/* ── Rolig sekundærknap ────────────────────────────────────────────────────
-   Hverken kobber eller blå: mørkt glas med lys kant, cremefarvet tekst og en
-   svag kobberglød under. Den skal kunne ses ved siden af bronzepladerne uden
-   at ligne dem eller stjæle opmærksomhed fra bookingknapperne. */
+/* ── Rolige knapper: direkte booking hos EmCare og øvrige sekundære ─────── */
+.ma-book--direkte,
 .ma-book--rolig{
-  font-weight:700;
-  font-size:13px;
   color:var(--bone-050);
-  background:linear-gradient(180deg,rgba(var(--glass-rgb),.10),rgba(var(--glass-rgb),.03));
-  border-width:1.5px;
+  background:rgba(var(--glass-rgb),.04);
   border-color:var(--line-copper-30);
-  box-shadow:0 12px 30px -16px rgba(224,168,124,.55),inset 0 1px 0 rgba(var(--glass-rgb),.10);
-  animation:none;
+  box-shadow:none;
 }
-.ma-book--rolig::after{display:none;}
+.ma-book--rolig{font-weight:700;font-size:13px;}
+.ma-book--direkte:hover,
+.ma-book--direkte:focus-visible,
 .ma-book--rolig:hover,
 .ma-book--rolig:focus-visible{
   color:var(--bone-000);
-  background:linear-gradient(180deg,rgba(var(--glass-rgb),.16),rgba(var(--glass-rgb),.06));
+  filter:none;
+  background:rgba(var(--glass-rgb),.08);
   border-color:var(--line-copper-34);
-  box-shadow:0 18px 40px -16px rgba(224,168,124,.8),inset 0 1px 0 rgba(var(--glass-rgb),.16);
 }
+.ma-book--direkte:focus-visible,
 .ma-book--rolig:focus-visible{outline:2px solid #cf8a4f;}
+/* Navigationen (dok og menu) og sidefoden er mørke i begge temaer, så den
+   rolige knap får faste lyse farver dér i stedet for temaets. */
+header .ma-book--direkte,
+[role="dialog"] .ma-book--direkte,
+header .ma-book--rolig,
+[role="dialog"] .ma-book--rolig,
+footer .ma-book--direkte,
+footer .ma-book--rolig{color:#f1e7d7;background:rgba(255,255,255,.04);border-color:rgba(224,168,124,.3);}
+header .ma-book--direkte:hover,
+[role="dialog"] .ma-book--direkte:hover,
+header .ma-book--direkte:focus-visible,
+[role="dialog"] .ma-book--direkte:focus-visible,
+header .ma-book--rolig:hover,
+[role="dialog"] .ma-book--rolig:hover,
+header .ma-book--rolig:focus-visible,
+[role="dialog"] .ma-book--rolig:focus-visible,
+footer .ma-book--direkte:hover,
+footer .ma-book--direkte:focus-visible,
+footer .ma-book--rolig:hover,
+footer .ma-book--rolig:focus-visible{color:#f3ead9;background:rgba(255,255,255,.08);border-color:rgba(224,168,124,.34);}
 
 /* ── Størrelser og layout ─────────────────────────────────────────────────── */
-.ma-book--stor{min-height:58px;padding:19px 30px;font-size:14.5px;border-radius:16px;}
+.ma-book--stor{min-height:56px;padding:18px 28px;font-size:14px;border-radius:14px;}
 .ma-book--kompakt{
   min-height:44px;
-  padding:11px 17px;
+  padding:12px 16px;
   gap:8px;
-  border-radius:999px;
+  border-radius:22px;
   font-size:10.5px;
   letter-spacing:.09em;
-  box-shadow:0 12px 26px -12px rgba(196,127,71,.7),inset 0 1px 0 rgba(255,255,255,.5);
-}
-.ma-book--direkte.ma-book--kompakt{
-  box-shadow:0 12px 28px -12px rgba(48,120,200,.85),inset 0 1px 0 rgba(214,234,255,.34);
 }
 .ma-book--fuld{display:flex;width:100%;}
 
 .ma-book-rad{display:flex;flex-wrap:wrap;gap:12px;align-items:center;}
 .ma-book-rad--midt{justify-content:center;}
-.ma-book-note{margin:16px 0 0;font-size:14.5px;line-height:1.6;color:var(--n-600);}
+.ma-book-note{margin:16px 0 0;font-size:14px;line-height:1.6;color:var(--n-600);}
 .ma-book-rad--midt + .ma-book-note{text-align:center;}
 
 /* Under 480px står knapperne bedst i fuld bredde under hinanden — dokkens
@@ -697,9 +696,5 @@ p a:hover, li a:hover, dd a:hover, blockquote a:hover, label span a:hover {
 }
 
 @media (prefers-reduced-motion:reduce){
-  .ma-book,
-  .ma-book::after{animation:none;}
-  .ma-book::after{opacity:0;}
-  .ma-book:hover,
-  .ma-book:focus-visible{transform:none;}
+  .ma-book:active{transform:none;}
 }

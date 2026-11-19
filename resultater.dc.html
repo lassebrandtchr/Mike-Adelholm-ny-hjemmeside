@@ -49,23 +49,6 @@
   a:hover{color:var(--champagne-150-text);}
   @keyframes maPulse{0%,100%{opacity:.34;transform:scale(1)}50%{opacity:.62;transform:scale(1.05)}}
   @keyframes maPageIn{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
-
-
-  /* ═══ Bronzeplade-kort ═══
-     Samme bronze som CTA-knappen. Markeret med data-bronze frem for via
-     style-strengen, fordi dc-runtimet omskriver style-attributten gennem
-     React (#f5c693 bliver til rgb(245, 198, 147)). */
-  [data-bronze],[data-bronze] *{color:var(--ink-650)!important}
-  [data-bronze]{
-    border-color:rgba(28,17,7,.24)!important;
-    box-shadow:inset 0 1px 0 rgba(255,255,255,.5),0 26px 54px -30px rgba(0,0,0,.85)!important;
-  }
-  [data-bronze] svg{stroke:var(--ink-650)!important}
-  /* Moerke ikonfliser paa pladen beholder deres bronzefarvede ikon */
-  [data-bronze] [data-tile] svg{stroke:#f3c79b!important}
-  /* I lyst tema bliver ink-700/850 (fliseflaen) lyse sandtoner, saa den champagnefarvede ikon-streg ovenfor bliver usynlig -- tving den moerk der. */
-  :root[data-theme="light"] [data-bronze] [data-tile] svg{stroke:var(--ink-650)!important}
-  [data-bronze] [data-tile]{border-color:rgba(28,17,7,.3)!important}
 </style>
 
 <!-- React hostes lokalt (samme filer som unpkg leverede, samme SRI-hash).
@@ -174,39 +157,38 @@
   </div></div><main data-dc-tpl="2" id="hovedindhold" style="animation: 0.5s cubic-bezier(0.16, 1, 0.3, 1) 0s 1 normal both running maPageIn;">
 
   <section data-dc-tpl="3" data-screen-label="Banner" style="position: relative; overflow: hidden; background: var(--ink-1000); padding: clamp(112px, 13vw, 158px) 0px clamp(44px, 5.5vw, 66px);">
-    <div data-dc-tpl="4" data-ambient="" aria-hidden="true" style="position: absolute; top: -210px; right: -130px; width: 620px; height: 620px; border-radius: 50%; background: radial-gradient(circle, rgba(196, 127, 71, 0.26), transparent 66%); pointer-events: none; animation: 11s ease-in-out 0s infinite normal none running maPulse;"></div>
-    <div data-dc-tpl="5" style="position: relative; max-width: 1180px; margin: 0px auto; padding: 0px clamp(20px, 4vw, 32px);">
-      <div data-dc-tpl="6" data-reveal="0" style="max-width: 760px;">
-        <nav data-dc-tpl="7" aria-label="Brødkrumme" style="margin-bottom: 22px; font-size: 13.5px; color: var(--n-600);">
-          <a data-dc-tpl="8" href="./" class="scp0" style="color: var(--n-600); text-decoration: none;">Forside</a> <span data-dc-tpl="9" aria-hidden="true">/</span> Resultater
+    <div data-dc-tpl="4" style="position: relative; max-width: 1180px; margin: 0px auto; padding: 0px clamp(20px, 4vw, 32px);">
+      <div data-dc-tpl="5" data-reveal="0" style="max-width: 760px;">
+        <nav data-dc-tpl="6" aria-label="Brødkrumme" style="margin-bottom: 22px; font-size: 13.5px; color: var(--n-600);">
+          <a data-dc-tpl="7" href="./" class="scp0" style="color: var(--n-600); text-decoration: none;">Forside</a> <span data-dc-tpl="8" aria-hidden="true">/</span> Resultater
         </nav>
-        <div data-dc-tpl="10" style="display: flex; align-items: center; gap: 12px; margin-bottom: 18px;">
-          <span data-dc-tpl="11" aria-hidden="true" style="width: 34px; height: 1.5px; background: linear-gradient(90deg, rgb(207, 138, 79), rgba(207, 138, 79, 0));"></span>
-          <span data-dc-tpl="12" style="font-family: Archivo, system-ui, sans-serif; font-weight: 700; font-size: 11px; letter-spacing: 0.28em; text-transform: uppercase; color: var(--copper-250-text);">Resultater</span>
+        <div data-dc-tpl="9" style="display: flex; align-items: center; gap: 12px; margin-bottom: 18px;">
+          <span data-dc-tpl="10" aria-hidden="true" style="width: 34px; height: 1.5px; background: linear-gradient(90deg, rgb(207, 138, 79), rgba(207, 138, 79, 0));"></span>
+          <span data-dc-tpl="11" style="font-family: Archivo, system-ui, sans-serif; font-weight: 700; font-size: 11px; letter-spacing: 0.28em; text-transform: uppercase; color: var(--copper-250-text);">Resultater</span>
         </div>
-        <h1 data-dc-tpl="13" style="font-family: Archivo, system-ui, sans-serif; font-weight: 900; font-size: clamp(34px, 4.8vw, 60px); line-height: 1.16; letter-spacing: -0.018em; text-transform: uppercase; color: var(--bone-000); margin: 0px 0px 22px;">Kun det, <span data-dc-tpl="14" style="font-style: italic; background-image: ; background-position-x: ; background-position-y: ; background-size: 100%; background-repeat: ; background-attachment: ; background-origin: ; background-clip: text; background-color: ; -webkit-text-fill-color: transparent; color: transparent;">jeg kan stå på mål for.</span></h1>
-        <p data-dc-tpl="15" style="margin: 0px; max-width: 620px; font-size: clamp(16.5px, 1.4vw, 18.5px); line-height: 1.62; color: var(--n-350);">Her finder du anmeldelser, jeg har fået lov til at bruge, og anonymiserede eksempler på forløb. Ingen opdigtede tal, ingen lånte billeder og ingen løfter om, hvad du kommer til at opnå.</p>
+        <h1 data-dc-tpl="12" style="font-family: Archivo, system-ui, sans-serif; font-weight: 900; font-size: clamp(34px, 4.8vw, 60px); line-height: 1.16; letter-spacing: -0.018em; text-transform: uppercase; color: var(--bone-000); margin: 0px 0px 22px;">Kun det, <span data-dc-tpl="13" style="color: var(--copper-150-text);">jeg kan stå på mål for.</span></h1>
+        <p data-dc-tpl="14" style="margin: 0px; max-width: 620px; font-size: clamp(16.5px, 1.4vw, 18.5px); line-height: 1.62; color: var(--n-350);">Her finder du anmeldelser, jeg har fået lov til at bruge, og anonymiserede eksempler på forløb. Ingen opdigtede tal, ingen lånte billeder og ingen løfter om, hvad du kommer til at opnå.</p>
       </div>
     </div>
   </section>
 
   
-  <section data-dc-tpl="16" aria-hidden="true" style="position: relative; overflow: hidden; background: rgb(0, 0, 0); border-top: 1px solid rgba(224, 168, 124, 0.1); border-bottom: 1px solid rgba(224, 168, 124, 0.1);">
-    <div data-dc-tpl="17" style="position: relative; height: clamp(150px, 18vw, 240px);">
-      <picture data-dc-tpl="18" style="display: contents;"><source data-dc-tpl="19" type="image/avif" sizes="100vw" srcset="assets/resultater-plade-768.avif 768w, assets/resultater-plade-1200.avif 1200w, assets/resultater-plade-1600.avif 1600w, assets/resultater-plade-2000.avif 2000w"><source data-dc-tpl="20" type="image/webp" sizes="100vw" srcset="assets/resultater-plade-768.webp 768w, assets/resultater-plade-1200.webp 1200w, assets/resultater-plade-1600.webp 1600w, assets/resultater-plade-2000.webp 2000w"><img data-dc-tpl="21" src="assets/resultater-plade.jpg" alt="" width="2000" height="848" loading="lazy" decoding="async" sizes="100vw" style="position: absolute; inset: 0px; width: 100%; height: 100%; object-fit: cover; object-position: 50% 50%;"></picture>
-      <span data-dc-tpl="22" style="position: absolute; inset: 0px; background: linear-gradient(180deg,rgba(var(--photo-scrim-rgb),.86),rgba(var(--photo-scrim-rgb),.32) 46%,rgba(var(--photo-scrim-rgb),.92));"></span>
-      <span data-dc-tpl="23" style="position: absolute; inset: 0px; background: radial-gradient(120% 92% at 50% 52%,transparent 20%,rgba(var(--photo-scrim-rgb),.68) 100%);"></span>
+  <section data-dc-tpl="15" aria-hidden="true" style="position: relative; overflow: hidden; background: rgb(0, 0, 0); border-top: 1px solid rgba(224, 168, 124, 0.1); border-bottom: 1px solid rgba(224, 168, 124, 0.1);">
+    <div data-dc-tpl="16" style="position: relative; height: clamp(150px, 18vw, 240px);">
+      <picture data-dc-tpl="17" style="display: contents;"><source data-dc-tpl="18" type="image/avif" sizes="100vw" srcset="assets/resultater-plade-768.avif 768w, assets/resultater-plade-1200.avif 1200w, assets/resultater-plade-1600.avif 1600w, assets/resultater-plade-2000.avif 2000w"><source data-dc-tpl="19" type="image/webp" sizes="100vw" srcset="assets/resultater-plade-768.webp 768w, assets/resultater-plade-1200.webp 1200w, assets/resultater-plade-1600.webp 1600w, assets/resultater-plade-2000.webp 2000w"><img data-dc-tpl="20" src="assets/resultater-plade.jpg" alt="" width="2000" height="848" loading="lazy" decoding="async" sizes="100vw" style="position: absolute; inset: 0px; width: 100%; height: 100%; object-fit: cover; object-position: 50% 50%;"></picture>
+      <span data-dc-tpl="21" style="position: absolute; inset: 0px; background: linear-gradient(180deg,rgba(var(--photo-scrim-rgb),.86),rgba(var(--photo-scrim-rgb),.32) 46%,rgba(var(--photo-scrim-rgb),.92));"></span>
+      <span data-dc-tpl="22" style="position: absolute; inset: 0px; background: radial-gradient(120% 92% at 50% 52%,transparent 20%,rgba(var(--photo-scrim-rgb),.68) 100%);"></span>
     </div>
   </section>
 
-  <section data-dc-tpl="24" data-screen-label="Anmeldelser" style="padding: clamp(48px, 6vw, 80px) 0px clamp(56px, 7vw, 88px);">
-    <div data-dc-tpl="25" style="max-width: 1180px; margin: 0px auto; padding: 0px clamp(20px, 4vw, 32px);">
-      <div data-dc-tpl="26" data-reveal="0" style="max-width: 620px; margin-bottom: clamp(26px, 3.4vw, 38px);">
-        <h2 data-dc-tpl="27" style="font-family: Archivo, system-ui, sans-serif; font-weight: 800; font-size: clamp(26px, 3.2vw, 38px); line-height: 1.22; letter-spacing: -0.012em; text-transform: uppercase; color: var(--bone-050); margin: 0px 0px 14px;">Anmeldelser</h2>
-        <p data-dc-tpl="28" style="margin: 0px; font-size: 16.5px; line-height: 1.62; color: var(--n-400);">Der står kun anmeldelser her, som er skrevet af folk, jeg har haft i forløb, og som har godkendt teksten skriftligt. Navne er kun med, hvis personen har sagt ja til det.</p>
+  <section data-dc-tpl="23" data-screen-label="Anmeldelser" style="padding: clamp(48px, 6vw, 80px) 0px clamp(56px, 7vw, 88px);">
+    <div data-dc-tpl="24" style="max-width: 1180px; margin: 0px auto; padding: 0px clamp(20px, 4vw, 32px);">
+      <div data-dc-tpl="25" data-reveal="0" style="max-width: 620px; margin-bottom: clamp(26px, 3.4vw, 38px);">
+        <h2 data-dc-tpl="26" style="font-family: Archivo, system-ui, sans-serif; font-weight: 800; font-size: clamp(26px, 3.2vw, 38px); line-height: 1.22; letter-spacing: -0.012em; text-transform: uppercase; color: var(--bone-050); margin: 0px 0px 14px;">Anmeldelser</h2>
+        <p data-dc-tpl="27" style="margin: 0px; font-size: 16.5px; line-height: 1.62; color: var(--n-400);">Der står kun anmeldelser her, som er skrevet af folk, jeg har haft i forløb, og som har godkendt teksten skriftligt. Navne er kun med, hvis personen har sagt ja til det.</p>
       </div>
-      <div data-dc-tpl="29" data-reveal="60">
-        <div class="sc-host" data-sc-name="ReviewCarousel" data-dc-tpl="30"><section data-dc-tpl="0" aria-roledescription="karrusel" aria-label="Anmeldelser" style="font-family: &quot;Hanken Grotesk&quot;, system-ui, sans-serif; position: relative; width: 100%;">
+      <div data-dc-tpl="28" data-reveal="60">
+        <div class="sc-host" data-sc-name="ReviewCarousel" data-dc-tpl="29"><section data-dc-tpl="0" aria-roledescription="karrusel" aria-label="Anmeldelser" style="font-family: &quot;Hanken Grotesk&quot;, system-ui, sans-serif; position: relative; width: 100%;">
 
   
   
@@ -222,70 +204,70 @@
     </div>
   </section>
 
-  <section data-dc-tpl="31" data-screen-label="Forløbseksempler" style="position: relative; overflow: hidden; padding: clamp(56px, 7vw, 88px) 0px; background: linear-gradient(180deg,var(--ink-950),var(--ink-1000)); border-top: 1px solid rgba(224, 168, 124, 0.1); border-bottom: 1px solid rgba(224, 168, 124, 0.1);">
-    <div data-dc-tpl="32" style="position: relative; max-width: 1180px; margin: 0px auto; padding: 0px clamp(20px, 4vw, 32px);">
-      <div data-dc-tpl="33" data-reveal="0" style="max-width: 660px; margin-bottom: clamp(28px, 3.6vw, 40px);">
-        <h2 data-dc-tpl="34" style="font-family: Archivo, system-ui, sans-serif; font-weight: 800; font-size: clamp(26px, 3.2vw, 38px); line-height: 1.22; letter-spacing: -0.012em; text-transform: uppercase; color: var(--bone-050); margin: 0px 0px 14px;">Anonymiserede forløbseksempler</h2>
-        <p data-dc-tpl="35" style="margin: 0px; font-size: 16.5px; line-height: 1.62; color: var(--n-400);">Når jeg har fået lov, deler jeg eksempler på, hvordan et forløb er gået — hvad udgangspunktet var, hvad vi gjorde, og hvor det endte. Altid anonymiseret og altid med samtykke.</p>
+  <section data-dc-tpl="30" data-screen-label="Forløbseksempler" style="position: relative; overflow: hidden; padding: clamp(56px, 7vw, 88px) 0px; background: linear-gradient(180deg,var(--ink-950),var(--ink-1000)); border-top: 1px solid rgba(224, 168, 124, 0.1); border-bottom: 1px solid rgba(224, 168, 124, 0.1);">
+    <div data-dc-tpl="31" style="position: relative; max-width: 1180px; margin: 0px auto; padding: 0px clamp(20px, 4vw, 32px);">
+      <div data-dc-tpl="32" data-reveal="0" style="max-width: 660px; margin-bottom: clamp(28px, 3.6vw, 40px);">
+        <h2 data-dc-tpl="33" style="font-family: Archivo, system-ui, sans-serif; font-weight: 800; font-size: clamp(26px, 3.2vw, 38px); line-height: 1.22; letter-spacing: -0.012em; text-transform: uppercase; color: var(--bone-050); margin: 0px 0px 14px;">Anonymiserede forløbseksempler</h2>
+        <p data-dc-tpl="34" style="margin: 0px; font-size: 16.5px; line-height: 1.62; color: var(--n-400);">Når jeg har fået lov, deler jeg eksempler på, hvordan et forløb er gået — hvad udgangspunktet var, hvad vi gjorde, og hvor det endte. Altid anonymiseret og altid med samtykke.</p>
       </div>
       
-      <div data-dc-tpl="36" data-reveal="40" style="max-width: 640px; padding: clamp(24px, 2.8vw, 32px); border-radius: 22px; background: rgba(var(--glass-rgb),.02); border: 1px dashed rgba(224, 168, 124, 0.3);">
-        <p data-dc-tpl="37" style="margin: 0px 0px 12px; font-family: Archivo, system-ui, sans-serif; font-weight: 800; font-size: 15px; letter-spacing: 0.06em; text-transform: uppercase; color: var(--bone-050);">Ingen eksempler endnu</p>
-        <p data-dc-tpl="38" style="margin: 0px; font-size: 16px; line-height: 1.7; color: var(--n-400);">Jeg deler først et forløb, når personen bag det har læst teksten og sagt ja på skrift. Indtil da står der ikke noget her — hellere en tom plads end et opdigtet forløb.</p>
-        <p data-dc-tpl="39" style="margin: 14px 0px 0px; font-size: 15px; line-height: 1.65; color: var(--n-600);">Et forløb kan i øvrigt ikke overføres til andre. Dit udgangspunkt er dit eget, og det er dét, vi planlægger efter.</p>
+      <div data-dc-tpl="35" data-reveal="40" style="max-width: 640px; padding: clamp(24px, 2.8vw, 32px); border-radius: 22px; background: rgba(var(--glass-rgb),.02); border: 1px dashed rgba(224, 168, 124, 0.3);">
+        <p data-dc-tpl="36" style="margin: 0px 0px 12px; font-family: Archivo, system-ui, sans-serif; font-weight: 800; font-size: 15px; letter-spacing: 0.06em; text-transform: uppercase; color: var(--bone-050);">Ingen eksempler endnu</p>
+        <p data-dc-tpl="37" style="margin: 0px; font-size: 16px; line-height: 1.7; color: var(--n-400);">Jeg deler først et forløb, når personen bag det har læst teksten og sagt ja på skrift. Indtil da står der ikke noget her — hellere en tom plads end et opdigtet forløb.</p>
+        <p data-dc-tpl="38" style="margin: 14px 0px 0px; font-size: 15px; line-height: 1.65; color: var(--n-600);">Et forløb kan i øvrigt ikke overføres til andre. Dit udgangspunkt er dit eget, og det er dét, vi planlægger efter.</p>
       </div>
     </div>
   </section>
 
-  <section data-dc-tpl="40" data-screen-label="Hvad vi følger" style="padding: clamp(56px, 7vw, 88px) 0px;">
-    <div data-dc-tpl="41" style="max-width: 1180px; margin: 0px auto; padding: 0px clamp(20px, 4vw, 32px); display: flex; flex-wrap: wrap; gap: clamp(30px, 4.5vw, 60px);">
-      <div data-dc-tpl="42" data-reveal="0" style="flex: 1 1 340px; min-width: 0px;">
-        <h2 data-dc-tpl="43" style="font-family: Archivo, system-ui, sans-serif; font-weight: 800; font-size: clamp(24px, 3vw, 34px); line-height: 1.22; letter-spacing: -0.012em; text-transform: uppercase; color: var(--bone-050); margin: 0px 0px 18px;">Hvad vi følger i et forløb</h2>
-        <p data-dc-tpl="44" style="margin: 0px 0px 16px; font-size: 16.5px; line-height: 1.65; color: var(--n-400);">Fremgang er mere end vægten på stangen. Vi holder øje med flere ting, så vi kan se udviklingen, også i de uger hvor tallene står stille.</p>
-        <p data-dc-tpl="45" style="margin: 0px; font-size: 15.5px; line-height: 1.7; color: var(--n-600);">Hvad vi måler, aftaler vi ud fra dit mål. Det skal være noget, du selv kan mærke forskel på.</p>
+  <section data-dc-tpl="39" data-screen-label="Hvad vi følger" style="padding: clamp(56px, 7vw, 88px) 0px;">
+    <div data-dc-tpl="40" style="max-width: 1180px; margin: 0px auto; padding: 0px clamp(20px, 4vw, 32px); display: flex; flex-wrap: wrap; gap: clamp(30px, 4.5vw, 60px);">
+      <div data-dc-tpl="41" data-reveal="0" style="flex: 1 1 340px; min-width: 0px;">
+        <h2 data-dc-tpl="42" style="font-family: Archivo, system-ui, sans-serif; font-weight: 800; font-size: clamp(24px, 3vw, 34px); line-height: 1.22; letter-spacing: -0.012em; text-transform: uppercase; color: var(--bone-050); margin: 0px 0px 18px;">Hvad vi følger i et forløb</h2>
+        <p data-dc-tpl="43" style="margin: 0px 0px 16px; font-size: 16.5px; line-height: 1.65; color: var(--n-400);">Fremgang er mere end vægten på stangen. Vi holder øje med flere ting, så vi kan se udviklingen, også i de uger hvor tallene står stille.</p>
+        <p data-dc-tpl="44" style="margin: 0px; font-size: 15.5px; line-height: 1.7; color: var(--n-600);">Hvad vi måler, aftaler vi ud fra dit mål. Det skal være noget, du selv kan mærke forskel på.</p>
       </div>
-      <div data-dc-tpl="46" style="flex: 1 1 420px; min-width: 0px; display: flex; flex-direction: column; gap: 12px;">
-        <div data-dc-tpl="47" data-bronze="" data-reveal="40" style="display: flex; gap: 16px; align-items: flex-start; padding: 20px 22px; border-radius: 18px; background: linear-gradient(160deg, rgb(245, 198, 147), rgb(205, 132, 80) 55%, rgb(184, 115, 64)); border: 1px solid rgba(224, 168, 124, 0.14);">
-          <span data-dc-tpl="48" aria-hidden="true" style="flex-shrink: 0; width: 22px; height: 22px; border-radius: 50%; background: rgba(207, 138, 79, 0.16); color: var(--champagne-150-text); display: inline-flex; align-items: center; justify-content: center; font-size: 12px; font-weight: 700;">✓</span>
-          <span data-dc-tpl="49"><strong data-dc-tpl="50" style="display: block; font-family: Archivo, system-ui, sans-serif; font-weight: 700; font-size: 14.5px; letter-spacing: 0.02em; text-transform: uppercase; color: var(--bone-100); margin-bottom: 6px;">Belastning over tid</strong><span data-dc-tpl="51" style="font-size: 15.5px; line-height: 1.6; color: var(--n-400);">Hvor meget du løfter, hvor mange gange, og hvordan det udvikler sig.</span></span>
+      <div data-dc-tpl="45" style="flex: 1 1 420px; min-width: 0px; display: flex; flex-direction: column; gap: 12px;">
+        <div data-dc-tpl="46" data-bronze="" data-reveal="40" style="display: flex; gap: 16px; align-items: flex-start; padding: 20px 22px; border-radius: 18px; background: linear-gradient(160deg, rgb(245, 198, 147), rgb(205, 132, 80) 55%, rgb(184, 115, 64)); border: 1px solid rgba(224, 168, 124, 0.14);">
+          <span data-dc-tpl="47" aria-hidden="true" style="flex-shrink: 0; width: 22px; height: 22px; border-radius: 50%; background: rgba(207, 138, 79, 0.16); color: var(--champagne-150-text); display: inline-flex; align-items: center; justify-content: center; font-size: 12px; font-weight: 700;">✓</span>
+          <span data-dc-tpl="48"><strong data-dc-tpl="49" style="display: block; font-family: Archivo, system-ui, sans-serif; font-weight: 700; font-size: 14.5px; letter-spacing: 0.02em; text-transform: uppercase; color: var(--bone-100); margin-bottom: 6px;">Belastning over tid</strong><span data-dc-tpl="50" style="font-size: 15.5px; line-height: 1.6; color: var(--n-400);">Hvor meget du løfter, hvor mange gange, og hvordan det udvikler sig.</span></span>
         </div>
-        <div data-dc-tpl="52" data-bronze="" data-reveal="90" style="display: flex; gap: 16px; align-items: flex-start; padding: 20px 22px; border-radius: 18px; background: linear-gradient(160deg, rgb(245, 198, 147), rgb(205, 132, 80) 55%, rgb(184, 115, 64)); border: 1px solid rgba(224, 168, 124, 0.14);">
-          <span data-dc-tpl="53" aria-hidden="true" style="flex-shrink: 0; width: 22px; height: 22px; border-radius: 50%; background: rgba(207, 138, 79, 0.16); color: var(--champagne-150-text); display: inline-flex; align-items: center; justify-content: center; font-size: 12px; font-weight: 700;">✓</span>
-          <span data-dc-tpl="54"><strong data-dc-tpl="55" style="display: block; font-family: Archivo, system-ui, sans-serif; font-weight: 700; font-size: 14.5px; letter-spacing: 0.02em; text-transform: uppercase; color: var(--bone-100); margin-bottom: 6px;">Funktion i hverdagen</strong><span data-dc-tpl="56" style="font-size: 15.5px; line-height: 1.6; color: var(--n-400);">Det du gerne vil kunne: bære, løbe, sove, sidde, spille, arbejde.</span></span>
+        <div data-dc-tpl="51" data-bronze="" data-reveal="90" style="display: flex; gap: 16px; align-items: flex-start; padding: 20px 22px; border-radius: 18px; background: linear-gradient(160deg, rgb(245, 198, 147), rgb(205, 132, 80) 55%, rgb(184, 115, 64)); border: 1px solid rgba(224, 168, 124, 0.14);">
+          <span data-dc-tpl="52" aria-hidden="true" style="flex-shrink: 0; width: 22px; height: 22px; border-radius: 50%; background: rgba(207, 138, 79, 0.16); color: var(--champagne-150-text); display: inline-flex; align-items: center; justify-content: center; font-size: 12px; font-weight: 700;">✓</span>
+          <span data-dc-tpl="53"><strong data-dc-tpl="54" style="display: block; font-family: Archivo, system-ui, sans-serif; font-weight: 700; font-size: 14.5px; letter-spacing: 0.02em; text-transform: uppercase; color: var(--bone-100); margin-bottom: 6px;">Funktion i hverdagen</strong><span data-dc-tpl="55" style="font-size: 15.5px; line-height: 1.6; color: var(--n-400);">Det du gerne vil kunne: bære, løbe, sove, sidde, spille, arbejde.</span></span>
         </div>
-        <div data-dc-tpl="57" data-bronze="" data-reveal="140" style="display: flex; gap: 16px; align-items: flex-start; padding: 20px 22px; border-radius: 18px; background: linear-gradient(160deg, rgb(245, 198, 147), rgb(205, 132, 80) 55%, rgb(184, 115, 64)); border: 1px solid rgba(224, 168, 124, 0.14);">
-          <span data-dc-tpl="58" aria-hidden="true" style="flex-shrink: 0; width: 22px; height: 22px; border-radius: 50%; background: rgba(207, 138, 79, 0.16); color: var(--champagne-150-text); display: inline-flex; align-items: center; justify-content: center; font-size: 12px; font-weight: 700;">✓</span>
-          <span data-dc-tpl="59"><strong data-dc-tpl="60" style="display: block; font-family: Archivo, system-ui, sans-serif; font-weight: 700; font-size: 14.5px; letter-spacing: 0.02em; text-transform: uppercase; color: var(--bone-100); margin-bottom: 6px;">Oplevet begrænsning</strong><span data-dc-tpl="61" style="font-size: 15.5px; line-height: 1.6; color: var(--n-400);">Hvor meget generne står i vejen for det, du gerne vil lave.</span></span>
+        <div data-dc-tpl="56" data-bronze="" data-reveal="140" style="display: flex; gap: 16px; align-items: flex-start; padding: 20px 22px; border-radius: 18px; background: linear-gradient(160deg, rgb(245, 198, 147), rgb(205, 132, 80) 55%, rgb(184, 115, 64)); border: 1px solid rgba(224, 168, 124, 0.14);">
+          <span data-dc-tpl="57" aria-hidden="true" style="flex-shrink: 0; width: 22px; height: 22px; border-radius: 50%; background: rgba(207, 138, 79, 0.16); color: var(--champagne-150-text); display: inline-flex; align-items: center; justify-content: center; font-size: 12px; font-weight: 700;">✓</span>
+          <span data-dc-tpl="58"><strong data-dc-tpl="59" style="display: block; font-family: Archivo, system-ui, sans-serif; font-weight: 700; font-size: 14.5px; letter-spacing: 0.02em; text-transform: uppercase; color: var(--bone-100); margin-bottom: 6px;">Oplevet begrænsning</strong><span data-dc-tpl="60" style="font-size: 15.5px; line-height: 1.6; color: var(--n-400);">Hvor meget generne står i vejen for det, du gerne vil lave.</span></span>
         </div>
-        <div data-dc-tpl="62" data-bronze="" data-reveal="190" style="display: flex; gap: 16px; align-items: flex-start; padding: 20px 22px; border-radius: 18px; background: linear-gradient(160deg, rgb(245, 198, 147), rgb(205, 132, 80) 55%, rgb(184, 115, 64)); border: 1px solid rgba(224, 168, 124, 0.14);">
-          <span data-dc-tpl="63" aria-hidden="true" style="flex-shrink: 0; width: 22px; height: 22px; border-radius: 50%; background: rgba(207, 138, 79, 0.16); color: var(--champagne-150-text); display: inline-flex; align-items: center; justify-content: center; font-size: 12px; font-weight: 700;">✓</span>
-          <span data-dc-tpl="64"><strong data-dc-tpl="65" style="display: block; font-family: Archivo, system-ui, sans-serif; font-weight: 700; font-size: 14.5px; letter-spacing: 0.02em; text-transform: uppercase; color: var(--bone-100); margin-bottom: 6px;">Gennemførte træninger</strong><span data-dc-tpl="66" style="font-size: 15.5px; line-height: 1.6; color: var(--n-400);">Hvor meget af planen der faktisk bliver til virkelighed i din uge.</span></span>
+        <div data-dc-tpl="61" data-bronze="" data-reveal="190" style="display: flex; gap: 16px; align-items: flex-start; padding: 20px 22px; border-radius: 18px; background: linear-gradient(160deg, rgb(245, 198, 147), rgb(205, 132, 80) 55%, rgb(184, 115, 64)); border: 1px solid rgba(224, 168, 124, 0.14);">
+          <span data-dc-tpl="62" aria-hidden="true" style="flex-shrink: 0; width: 22px; height: 22px; border-radius: 50%; background: rgba(207, 138, 79, 0.16); color: var(--champagne-150-text); display: inline-flex; align-items: center; justify-content: center; font-size: 12px; font-weight: 700;">✓</span>
+          <span data-dc-tpl="63"><strong data-dc-tpl="64" style="display: block; font-family: Archivo, system-ui, sans-serif; font-weight: 700; font-size: 14.5px; letter-spacing: 0.02em; text-transform: uppercase; color: var(--bone-100); margin-bottom: 6px;">Gennemførte træninger</strong><span data-dc-tpl="65" style="font-size: 15.5px; line-height: 1.6; color: var(--n-400);">Hvor meget af planen der faktisk bliver til virkelighed i din uge.</span></span>
         </div>
       </div>
     </div>
   </section>
 
-  <section data-dc-tpl="67" data-screen-label="Billeder og samtykke" style="padding: 0px 0px clamp(56px, 7vw, 88px);">
-    <div data-dc-tpl="68" style="max-width: 1180px; margin: 0px auto; padding: 0px clamp(20px, 4vw, 32px);">
-      <div data-dc-tpl="69" data-reveal="0" style="padding: clamp(26px, 3vw, 38px); border-radius: 26px; background: rgba(var(--glass-rgb),.02); border: 1px solid rgba(224, 168, 124, 0.14);">
-        <div data-dc-tpl="70" style="display: flex; flex-wrap: wrap; gap: clamp(20px, 3vw, 40px); align-items: flex-start;">
-          <div data-dc-tpl="71" style="flex: 1 1 320px; min-width: 0px;">
-            <h2 data-dc-tpl="72" style="font-family: Archivo, system-ui, sans-serif; font-weight: 800; font-size: clamp(21px, 2.4vw, 27px); line-height: 1.26; text-transform: uppercase; color: var(--bone-050); margin: 0px 0px 14px;">Billeder vises kun med samtykke</h2>
-            <p data-dc-tpl="73" style="margin: 0px 0px 14px; font-size: 16px; line-height: 1.65; color: var(--n-400);">Hvis en person på et tidspunkt giver skriftligt samtykke til at vise billeder fra sit forløb, kommer de her. Indtil da står felterne tomme.</p>
-            <p data-dc-tpl="74" style="margin: 0px; font-size: 15px; line-height: 1.65; color: var(--n-600);">Jeg bruger ikke lånte billeder, modelbilleder eller billeder af andre til at illustrere resultater. Og jeg lover ikke, at et billede kan gentages hos dig.</p>
+  <section data-dc-tpl="66" data-screen-label="Billeder og samtykke" style="padding: 0px 0px clamp(56px, 7vw, 88px);">
+    <div data-dc-tpl="67" style="max-width: 1180px; margin: 0px auto; padding: 0px clamp(20px, 4vw, 32px);">
+      <div data-dc-tpl="68" data-reveal="0" style="padding: clamp(26px, 3vw, 38px); border-radius: 26px; background: rgba(var(--glass-rgb),.02); border: 1px solid rgba(224, 168, 124, 0.14);">
+        <div data-dc-tpl="69" style="display: flex; flex-wrap: wrap; gap: clamp(20px, 3vw, 40px); align-items: flex-start;">
+          <div data-dc-tpl="70" style="flex: 1 1 320px; min-width: 0px;">
+            <h2 data-dc-tpl="71" style="font-family: Archivo, system-ui, sans-serif; font-weight: 800; font-size: clamp(21px, 2.4vw, 27px); line-height: 1.26; text-transform: uppercase; color: var(--bone-050); margin: 0px 0px 14px;">Billeder vises kun med samtykke</h2>
+            <p data-dc-tpl="72" style="margin: 0px 0px 14px; font-size: 16px; line-height: 1.65; color: var(--n-400);">Hvis en person på et tidspunkt giver skriftligt samtykke til at vise billeder fra sit forløb, kommer de her. Indtil da står felterne tomme.</p>
+            <p data-dc-tpl="73" style="margin: 0px; font-size: 15px; line-height: 1.65; color: var(--n-600);">Jeg bruger ikke lånte billeder, modelbilleder eller billeder af andre til at illustrere resultater. Og jeg lover ikke, at et billede kan gentages hos dig.</p>
           </div>
-          <div data-dc-tpl="75" style="flex: 1 1 320px; min-width: 0px; display: flex; gap: 14px;">
-            <div data-dc-tpl="76" style="flex: 1 1 0%; aspect-ratio: 3 / 4; border-radius: 18px; border: 1px dashed rgba(224, 168, 124, 0.3); background: rgba(var(--glass-rgb),.015); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 10px; text-align: center; padding: 18px;">
-              <span data-dc-tpl="77" aria-hidden="true" style="width: 34px; height: 34px; border-radius: 10px; background: rgba(207, 138, 79, 0.12); display: inline-flex; align-items: center; justify-content: center;">
-                <svg data-dc-tpl="78" width="17" height="17" viewBox="0 0 24 24" fill="var(--copper-250-text)" aria-hidden="true"><path data-dc-tpl="79" d="M19.5,0H4.5C2.019,0,0,2.019,0,4.5v15c0,2.481,2.019,4.5,4.5,4.5h15c2.481,0,4.5-2.019,4.5-4.5V4.5c0-2.481-2.019-4.5-4.5-4.5Zm0,23H4.5c-1.93,0-3.5-1.57-3.5-3.5v-2.718l5.92-5.92c1.147-1.146,3.014-1.146,4.16,0l10.992,10.992c-.64,.699-1.552,1.146-2.573,1.146Zm3.5-3.5c0,.543-.135,1.051-.357,1.51L11.787,10.154c-1.537-1.536-4.037-1.536-5.574,0L1,15.368V4.5c0-1.93,1.57-3.5,3.5-3.5h15c1.93,0,3.5,1.57,3.5,3.5v15Zm-6.5-15.5c-1.379,0-2.5,1.122-2.5,2.5s1.121,2.5,2.5,2.5,2.5-1.122,2.5-2.5-1.121-2.5-2.5-2.5Zm0,4c-.827,0-1.5-.673-1.5-1.5s.673-1.5,1.5-1.5,1.5,.673,1.5,1.5-.673,1.5-1.5,1.5Z"></path></svg>
+          <div data-dc-tpl="74" style="flex: 1 1 320px; min-width: 0px; display: flex; gap: 14px;">
+            <div data-dc-tpl="75" style="flex: 1 1 0%; aspect-ratio: 3 / 4; border-radius: 18px; border: 1px dashed rgba(224, 168, 124, 0.3); background: rgba(var(--glass-rgb),.015); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 10px; text-align: center; padding: 18px;">
+              <span data-dc-tpl="76" aria-hidden="true" style="width: 34px; height: 34px; border-radius: 10px; background: rgba(207, 138, 79, 0.12); display: inline-flex; align-items: center; justify-content: center;">
+                <svg data-dc-tpl="77" width="17" height="17" viewBox="0 0 24 24" fill="var(--copper-250-text)" aria-hidden="true"><path data-dc-tpl="78" d="M19.5,0H4.5C2.019,0,0,2.019,0,4.5v15c0,2.481,2.019,4.5,4.5,4.5h15c2.481,0,4.5-2.019,4.5-4.5V4.5c0-2.481-2.019-4.5-4.5-4.5Zm0,23H4.5c-1.93,0-3.5-1.57-3.5-3.5v-2.718l5.92-5.92c1.147-1.146,3.014-1.146,4.16,0l10.992,10.992c-.64,.699-1.552,1.146-2.573,1.146Zm3.5-3.5c0,.543-.135,1.051-.357,1.51L11.787,10.154c-1.537-1.536-4.037-1.536-5.574,0L1,15.368V4.5c0-1.93,1.57-3.5,3.5-3.5h15c1.93,0,3.5,1.57,3.5,3.5v15Zm-6.5-15.5c-1.379,0-2.5,1.122-2.5,2.5s1.121,2.5,2.5,2.5,2.5-1.122,2.5-2.5-1.121-2.5-2.5-2.5Zm0,4c-.827,0-1.5-.673-1.5-1.5s.673-1.5,1.5-1.5,1.5,.673,1.5,1.5-.673,1.5-1.5,1.5Z"></path></svg>
               </span>
-              <span data-dc-tpl="80" style="font-family: Archivo, system-ui, sans-serif; font-weight: 700; font-size: 9.5px; letter-spacing: 0.16em; text-transform: uppercase; color: var(--n-600); line-height: 1.6;">Afventer<br data-dc-tpl="81">samtykke</span>
+              <span data-dc-tpl="79" style="font-family: Archivo, system-ui, sans-serif; font-weight: 700; font-size: 9.5px; letter-spacing: 0.16em; text-transform: uppercase; color: var(--n-600); line-height: 1.6;">Afventer<br data-dc-tpl="80">samtykke</span>
             </div>
-            <div data-dc-tpl="82" style="flex: 1 1 0%; aspect-ratio: 3 / 4; border-radius: 18px; border: 1px dashed rgba(224, 168, 124, 0.3); background: rgba(var(--glass-rgb),.015); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 10px; text-align: center; padding: 18px;">
-              <span data-dc-tpl="83" aria-hidden="true" style="width: 34px; height: 34px; border-radius: 10px; background: rgba(207, 138, 79, 0.12); display: inline-flex; align-items: center; justify-content: center;">
-                <svg data-dc-tpl="84" width="17" height="17" viewBox="0 0 24 24" fill="var(--copper-250-text)" aria-hidden="true"><path data-dc-tpl="85" d="M19.5,0H4.5C2.019,0,0,2.019,0,4.5v15c0,2.481,2.019,4.5,4.5,4.5h15c2.481,0,4.5-2.019,4.5-4.5V4.5c0-2.481-2.019-4.5-4.5-4.5Zm0,23H4.5c-1.93,0-3.5-1.57-3.5-3.5v-2.718l5.92-5.92c1.147-1.146,3.014-1.146,4.16,0l10.992,10.992c-.64,.699-1.552,1.146-2.573,1.146Zm3.5-3.5c0,.543-.135,1.051-.357,1.51L11.787,10.154c-1.537-1.536-4.037-1.536-5.574,0L1,15.368V4.5c0-1.93,1.57-3.5,3.5-3.5h15c1.93,0,3.5,1.57,3.5,3.5v15Zm-6.5-15.5c-1.379,0-2.5,1.122-2.5,2.5s1.121,2.5,2.5,2.5,2.5-1.122,2.5-2.5-1.121-2.5-2.5-2.5Zm0,4c-.827,0-1.5-.673-1.5-1.5s.673-1.5,1.5-1.5,1.5,.673,1.5,1.5-.673,1.5-1.5,1.5Z"></path></svg>
+            <div data-dc-tpl="81" style="flex: 1 1 0%; aspect-ratio: 3 / 4; border-radius: 18px; border: 1px dashed rgba(224, 168, 124, 0.3); background: rgba(var(--glass-rgb),.015); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 10px; text-align: center; padding: 18px;">
+              <span data-dc-tpl="82" aria-hidden="true" style="width: 34px; height: 34px; border-radius: 10px; background: rgba(207, 138, 79, 0.12); display: inline-flex; align-items: center; justify-content: center;">
+                <svg data-dc-tpl="83" width="17" height="17" viewBox="0 0 24 24" fill="var(--copper-250-text)" aria-hidden="true"><path data-dc-tpl="84" d="M19.5,0H4.5C2.019,0,0,2.019,0,4.5v15c0,2.481,2.019,4.5,4.5,4.5h15c2.481,0,4.5-2.019,4.5-4.5V4.5c0-2.481-2.019-4.5-4.5-4.5Zm0,23H4.5c-1.93,0-3.5-1.57-3.5-3.5v-2.718l5.92-5.92c1.147-1.146,3.014-1.146,4.16,0l10.992,10.992c-.64,.699-1.552,1.146-2.573,1.146Zm3.5-3.5c0,.543-.135,1.051-.357,1.51L11.787,10.154c-1.537-1.536-4.037-1.536-5.574,0L1,15.368V4.5c0-1.93,1.57-3.5,3.5-3.5h15c1.93,0,3.5,1.57,3.5,3.5v15Zm-6.5-15.5c-1.379,0-2.5,1.122-2.5,2.5s1.121,2.5,2.5,2.5,2.5-1.122,2.5-2.5-1.121-2.5-2.5-2.5Zm0,4c-.827,0-1.5-.673-1.5-1.5s.673-1.5,1.5-1.5,1.5,.673,1.5,1.5-.673,1.5-1.5,1.5Z"></path></svg>
               </span>
-              <span data-dc-tpl="86" style="font-family: Archivo, system-ui, sans-serif; font-weight: 700; font-size: 9.5px; letter-spacing: 0.16em; text-transform: uppercase; color: var(--n-600); line-height: 1.6;">Afventer<br data-dc-tpl="87">samtykke</span>
+              <span data-dc-tpl="85" style="font-family: Archivo, system-ui, sans-serif; font-weight: 700; font-size: 9.5px; letter-spacing: 0.16em; text-transform: uppercase; color: var(--n-600); line-height: 1.6;">Afventer<br data-dc-tpl="86">samtykke</span>
             </div>
           </div>
         </div>
@@ -293,64 +275,62 @@
     </div>
   </section>
 
-  <section data-dc-tpl="88" data-screen-label="CTA" style="position: relative; overflow: hidden; padding: clamp(60px, 8vw, 104px) 0px; background: linear-gradient(180deg,var(--ink-1000),var(--ink-950)); border-top: 1px solid rgba(224, 168, 124, 0.1);">
-    <div data-dc-tpl="89" data-ambient="" aria-hidden="true" style="position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); width: 720px; height: 520px; border-radius: 50%; background: radial-gradient(circle, rgba(196, 127, 71, 0.2), transparent 64%); pointer-events: none; animation: 10s ease-in-out 0s infinite normal none running maPulse;"></div>
-    <div data-dc-tpl="90" data-reveal="0" style="position: relative; max-width: 720px; margin: 0px auto; padding: 0px clamp(20px, 4vw, 32px); text-align: center;">
-      <h2 data-dc-tpl="91" style="font-family: Archivo, system-ui, sans-serif; font-weight: 900; font-size: clamp(26px, 3.6vw, 44px); line-height: 1.18; letter-spacing: -0.015em; text-transform: uppercase; color: var(--bone-000); margin: 0px 0px 18px;">Dit forløb bliver dit eget</h2>
-      <p data-dc-tpl="92" style="margin: 0px auto 30px; max-width: 520px; font-size: 17px; line-height: 1.62; color: var(--n-350);">Andres resultater siger ikke så meget om dine. Lad os tale om dit udgangspunkt i stedet.</p>
-      <div data-dc-tpl="93" class="ma-book-rad ma-book-rad--midt">
-        <a data-dc-tpl="94" href="kontakt.dc.html" class="ma-book ma-book--stor"><span data-dc-tpl="95">Book online nu</span><span data-dc-tpl="96" aria-hidden="true" style="font-size: 17px; line-height: 0;">→</span></a>
-        <a data-dc-tpl="97" href="https://ezme.io/c/XuD/fqVF" target="_blank" rel="noopener noreferrer" class="ma-book ma-book--direkte ma-book--stor" aria-label="Book en online konsultation direkte i EmCares bookingportal — åbner i et nyt vindue"><span data-dc-tpl="98" aria-hidden="true" style="display: inline-flex;"><svg data-dc-tpl="99" width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path data-dc-tpl="100" d="M19.5,2h-1.5V.5c0-.276-.224-.5-.5-.5s-.5,.224-.5,.5v1.5H7V.5c0-.276-.224-.5-.5-.5s-.5,.224-.5,.5v1.5h-1.5C2.019,2,0,4.019,0,6.5v13c0,2.481,2.019,4.5,4.5,4.5h15c2.481,0,4.5-2.019,4.5-4.5V6.5c0-2.481-2.019-4.5-4.5-4.5ZM4.5,3h15c1.93,0,3.5,1.57,3.5,3.5v1.5H1v-1.5c0-1.93,1.57-3.5,3.5-3.5Zm15,20H4.5c-1.93,0-3.5-1.57-3.5-3.5V9H23v10.5c0,1.93-1.57,3.5-3.5,3.5Zm-.652-10.859c.192,.198,.188,.514-.01,.707l-6.596,6.424c-.484,.484-1.122,.727-1.762,.727s-1.281-.244-1.77-.732l-3.562-3.401c-.199-.19-.207-.507-.016-.707,.189-.2,.506-.208,.707-.016l3.569,3.409c.581,.582,1.562,.575,2.13,.008l6.601-6.429c.196-.191,.514-.189,.707,.01Z"></path></svg></span><span data-dc-tpl="101">Book online konsultation</span><span data-dc-tpl="102" aria-hidden="true" style="font-size: 16px; line-height: 0;">↗</span></a>
+  <section data-dc-tpl="87" data-screen-label="CTA" style="position: relative; overflow: hidden; padding: clamp(60px, 8vw, 104px) 0px; background: linear-gradient(180deg,var(--ink-1000),var(--ink-950)); border-top: 1px solid rgba(224, 168, 124, 0.1);">
+    <div data-dc-tpl="88" data-reveal="0" style="position: relative; max-width: 720px; margin: 0px auto; padding: 0px clamp(20px, 4vw, 32px); text-align: center;">
+      <h2 data-dc-tpl="89" style="font-family: Archivo, system-ui, sans-serif; font-weight: 900; font-size: clamp(26px, 3.6vw, 44px); line-height: 1.18; letter-spacing: -0.015em; text-transform: uppercase; color: var(--bone-000); margin: 0px 0px 18px;">Dit forløb bliver dit eget</h2>
+      <p data-dc-tpl="90" style="margin: 0px auto 30px; max-width: 520px; font-size: 17px; line-height: 1.62; color: var(--n-350);">Andres resultater siger ikke så meget om dine. Lad os tale om dit udgangspunkt i stedet.</p>
+      <div data-dc-tpl="91" class="ma-book-rad ma-book-rad--midt">
+        <a data-dc-tpl="92" href="kontakt.dc.html" class="ma-book ma-book--stor"><span data-dc-tpl="93">Book online nu</span><span data-dc-tpl="94" aria-hidden="true" style="font-size: 17px; line-height: 0;">→</span></a>
+        <a data-dc-tpl="95" href="https://ezme.io/c/XuD/fqVF" target="_blank" rel="noopener noreferrer" class="ma-book ma-book--direkte ma-book--stor" aria-label="Book en online konsultation direkte i EmCares bookingportal — åbner i et nyt vindue"><span data-dc-tpl="96" aria-hidden="true" style="display: inline-flex;"><svg data-dc-tpl="97" width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path data-dc-tpl="98" d="M19.5,2h-1.5V.5c0-.276-.224-.5-.5-.5s-.5,.224-.5,.5v1.5H7V.5c0-.276-.224-.5-.5-.5s-.5,.224-.5,.5v1.5h-1.5C2.019,2,0,4.019,0,6.5v13c0,2.481,2.019,4.5,4.5,4.5h15c2.481,0,4.5-2.019,4.5-4.5V6.5c0-2.481-2.019-4.5-4.5-4.5ZM4.5,3h15c1.93,0,3.5,1.57,3.5,3.5v1.5H1v-1.5c0-1.93,1.57-3.5,3.5-3.5Zm15,20H4.5c-1.93,0-3.5-1.57-3.5-3.5V9H23v10.5c0,1.93-1.57,3.5-3.5,3.5Zm-.652-10.859c.192,.198,.188,.514-.01,.707l-6.596,6.424c-.484,.484-1.122,.727-1.762,.727s-1.281-.244-1.77-.732l-3.562-3.401c-.199-.19-.207-.507-.016-.707,.189-.2,.506-.208,.707-.016l3.569,3.409c.581,.582,1.562,.575,2.13,.008l6.601-6.429c.196-.191,.514-.189,.707,.01Z"></path></svg></span><span data-dc-tpl="99">Book online konsultation</span><span data-dc-tpl="100" aria-hidden="true" style="font-size: 16px; line-height: 0;">↗</span></a>
       </div>
-      <p data-dc-tpl="103" class="ma-book-note">Book online nu: svar på tre korte spørgsmål, så vender jeg tilbage med et forslag. Book online konsultation: du sendes direkte til EmCares bookingportal og vælger selv en ledig tid til en online konsultation hos mig.</p>
+      <p data-dc-tpl="101" class="ma-book-note">Book online nu: svar på tre korte spørgsmål, så vender jeg tilbage med et forslag. Book online konsultation: du sendes direkte til EmCares bookingportal og vælger selv en ledig tid til en online konsultation hos mig.</p>
     </div>
-  </section></main><div class="sc-host" data-sc-name="SiteFooter" data-dc-tpl="104"><footer data-dc-tpl="0" style="position: relative; overflow: hidden; background: linear-gradient(rgb(8, 7, 6), rgb(0, 0, 0)); border-top: 1px solid rgba(224, 168, 124, 0.14); font-family: &quot;Hanken Grotesk&quot;, system-ui, sans-serif; padding: clamp(56px, 7vw, 84px) 0px 0px;">
-  <div data-dc-tpl="1" aria-hidden="true" style="position: absolute; top: -220px; left: -140px; width: 520px; height: 520px; border-radius: 50%; background: radial-gradient(circle, rgba(196, 127, 71, 0.16), transparent 66%); pointer-events: none;"></div>
+  </section></main><div class="sc-host" data-sc-name="SiteFooter" data-dc-tpl="102"><footer data-dc-tpl="0" style="position: relative; overflow: hidden; background: linear-gradient(rgb(8, 7, 6), rgb(0, 0, 0)); border-top: 1px solid rgba(224, 168, 124, 0.14); font-family: &quot;Hanken Grotesk&quot;, system-ui, sans-serif; padding: clamp(56px, 7vw, 84px) 0px 0px;">
 
-  <div data-dc-tpl="2" style="position: relative; max-width: 1180px; margin: 0px auto; padding: 0px clamp(20px, 4vw, 32px);">
-    <div data-dc-tpl="3" style="display: flex; flex-wrap: wrap; gap: clamp(32px, 5vw, 56px);">
+  <div data-dc-tpl="1" style="position: relative; max-width: 1180px; margin: 0px auto; padding: 0px clamp(20px, 4vw, 32px);">
+    <div data-dc-tpl="2" style="display: flex; flex-wrap: wrap; gap: clamp(32px, 5vw, 56px);">
 
-      <div data-dc-tpl="4" style="flex: 1 1 300px; max-width: 380px;">
-        <div data-dc-tpl="5" style="display: flex; align-items: center; gap: 12px;">
-          <picture data-dc-tpl="6" style="display: contents;"><source data-dc-tpl="7" type="image/avif" sizes="60px" srcset="assets/logo-badge-64.avif 64w, assets/logo-badge-128.avif 128w"><source data-dc-tpl="8" type="image/webp" sizes="60px" srcset="assets/logo-badge-64.webp 64w, assets/logo-badge-128.webp 128w"><img data-dc-tpl="9" src="assets/logo-badge.webp" alt="Mike Adelholm" width="60" height="60" loading="lazy" decoding="async" sizes="60px" style="width: 60px; height: 60px; object-fit: contain;"></picture>
-          <span data-dc-tpl="10" style="display: flex; flex-direction: column; gap: 4px;">
-            <span data-dc-tpl="11" style="font-family: Archivo, system-ui, sans-serif; font-weight: 800; font-size: 14px; letter-spacing: 0.12em; text-transform: uppercase; color: rgb(240, 230, 214); line-height: 1;">Mike Adelholm</span>
-            <span data-dc-tpl="12" style="font-family: Archivo, system-ui, sans-serif; font-weight: 600; font-size: 9.5px; letter-spacing: 0.16em; text-transform: uppercase; color: rgb(140, 126, 107); line-height: 1.4;">Muskuloskeletal fysioterapeut<br data-dc-tpl="13">&amp; online coach · estd 2025</span>
+      <div data-dc-tpl="3" style="flex: 1 1 300px; max-width: 380px;">
+        <div data-dc-tpl="4" style="display: flex; align-items: center; gap: 12px;">
+          <picture data-dc-tpl="5" style="display: contents;"><source data-dc-tpl="6" type="image/avif" sizes="60px" srcset="assets/logo-badge-64.avif 64w, assets/logo-badge-128.avif 128w"><source data-dc-tpl="7" type="image/webp" sizes="60px" srcset="assets/logo-badge-64.webp 64w, assets/logo-badge-128.webp 128w"><img data-dc-tpl="8" src="assets/logo-badge.webp" alt="Mike Adelholm" width="60" height="60" loading="lazy" decoding="async" sizes="60px" style="width: 60px; height: 60px; object-fit: contain;"></picture>
+          <span data-dc-tpl="9" style="display: flex; flex-direction: column; gap: 4px;">
+            <span data-dc-tpl="10" style="font-family: Archivo, system-ui, sans-serif; font-weight: 800; font-size: 14px; letter-spacing: 0.12em; text-transform: uppercase; color: rgb(240, 230, 214); line-height: 1;">Mike Adelholm</span>
+            <span data-dc-tpl="11" style="font-family: Archivo, system-ui, sans-serif; font-weight: 600; font-size: 9.5px; letter-spacing: 0.16em; text-transform: uppercase; color: rgb(140, 126, 107); line-height: 1.4;">Muskuloskeletal fysioterapeut<br data-dc-tpl="12">&amp; online coach · estd 2025</span>
           </span>
         </div>
-        <p data-dc-tpl="14" style="margin: 20px 0px 0px; font-size: 15px; line-height: 1.7; color: rgb(140, 126, 107);">Jeg hjælper dig med at blive stærkere, bevæge dig friere og holde fast i det — med træning og fysioterapeutisk vejledning i samme forløb.</p>
+        <p data-dc-tpl="13" style="margin: 20px 0px 0px; font-size: 15px; line-height: 1.7; color: rgb(140, 126, 107);">Jeg hjælper dig med at blive stærkere, bevæge dig friere og holde fast i det — med træning og fysioterapeutisk vejledning i samme forløb.</p>
       </div>
 
-      <div data-dc-tpl="15" style="flex: 1 1 170px;">
-        <div data-dc-tpl="16" style="font-family: Archivo, system-ui, sans-serif; font-weight: 700; font-size: 10.5px; letter-spacing: 0.2em; text-transform: uppercase; color: rgb(199, 144, 100); margin-bottom: 16px;">Sådan kan jeg hjælpe</div>
-        <div data-dc-tpl="17" style="display: flex; flex-direction: column; gap: 11px;">
-          <a data-dc-tpl="18" href="online-coaching.dc.html" class="scp9 scp1" style="font-size: 15px; color: rgb(188, 174, 153); text-decoration: none; transition: color 0.3s cubic-bezier(0.22, 0.61, 0.36, 1), transform 0.3s cubic-bezier(0.22, 0.61, 0.36, 1);">Online coaching</a>
-          <a data-dc-tpl="19" href="styrke-performance.dc.html" class="scp9 scp1" style="font-size: 15px; color: rgb(188, 174, 153); text-decoration: none; transition: color 0.3s cubic-bezier(0.22, 0.61, 0.36, 1), transform 0.3s cubic-bezier(0.22, 0.61, 0.36, 1);">Styrke &amp; performance</a>
-          <a data-dc-tpl="20" href="smerter-genoptraening.dc.html" class="scp9 scp1" style="font-size: 15px; color: rgb(188, 174, 153); text-decoration: none; transition: color 0.3s cubic-bezier(0.22, 0.61, 0.36, 1), transform 0.3s cubic-bezier(0.22, 0.61, 0.36, 1);">Smerter &amp; genoptræning</a>
+      <div data-dc-tpl="14" style="flex: 1 1 170px;">
+        <div data-dc-tpl="15" style="font-family: Archivo, system-ui, sans-serif; font-weight: 700; font-size: 10.5px; letter-spacing: 0.2em; text-transform: uppercase; color: rgb(199, 144, 100); margin-bottom: 16px;">Sådan kan jeg hjælpe</div>
+        <div data-dc-tpl="16" style="display: flex; flex-direction: column; gap: 11px;">
+          <a data-dc-tpl="17" href="online-coaching.dc.html" class="scp9 scp1" style="font-size: 15px; color: rgb(188, 174, 153); text-decoration: none; transition: color 0.3s cubic-bezier(0.22, 0.61, 0.36, 1), transform 0.3s cubic-bezier(0.22, 0.61, 0.36, 1);">Online coaching</a>
+          <a data-dc-tpl="18" href="styrke-performance.dc.html" class="scp9 scp1" style="font-size: 15px; color: rgb(188, 174, 153); text-decoration: none; transition: color 0.3s cubic-bezier(0.22, 0.61, 0.36, 1), transform 0.3s cubic-bezier(0.22, 0.61, 0.36, 1);">Styrke &amp; performance</a>
+          <a data-dc-tpl="19" href="smerter-genoptraening.dc.html" class="scp9 scp1" style="font-size: 15px; color: rgb(188, 174, 153); text-decoration: none; transition: color 0.3s cubic-bezier(0.22, 0.61, 0.36, 1), transform 0.3s cubic-bezier(0.22, 0.61, 0.36, 1);">Smerter &amp; genoptræning</a>
         </div>
       </div>
 
-      <div data-dc-tpl="21" style="flex: 1 1 170px;">
-        <div data-dc-tpl="22" style="font-family: Archivo, system-ui, sans-serif; font-weight: 700; font-size: 10.5px; letter-spacing: 0.2em; text-transform: uppercase; color: rgb(199, 144, 100); margin-bottom: 16px;">Forløb og baggrund</div>
-        <div data-dc-tpl="23" style="display: flex; flex-direction: column; gap: 11px;">
-          <a data-dc-tpl="24" href="forloeb.dc.html" class="scp9 scp1" style="font-size: 15px; color: rgb(188, 174, 153); text-decoration: none; transition: color 0.3s cubic-bezier(0.22, 0.61, 0.36, 1), transform 0.3s cubic-bezier(0.22, 0.61, 0.36, 1);">Sådan foregår et forløb</a>
-          <a data-dc-tpl="25" href="resultater.dc.html" class="scp9 scp1" style="font-size: 15px; color: rgb(188, 174, 153); text-decoration: none; transition: color 0.3s cubic-bezier(0.22, 0.61, 0.36, 1), transform 0.3s cubic-bezier(0.22, 0.61, 0.36, 1);">Resultater</a>
-          <a data-dc-tpl="26" href="om-mike.dc.html" class="scp9 scp1" style="font-size: 15px; color: rgb(188, 174, 153); text-decoration: none; transition: color 0.3s cubic-bezier(0.22, 0.61, 0.36, 1), transform 0.3s cubic-bezier(0.22, 0.61, 0.36, 1);">Om Mike</a>
-          <a data-dc-tpl="27" href="viden.dc.html" class="scp9 scp1" style="font-size: 15px; color: rgb(188, 174, 153); text-decoration: none; transition: color 0.3s cubic-bezier(0.22, 0.61, 0.36, 1), transform 0.3s cubic-bezier(0.22, 0.61, 0.36, 1);">Viden</a>
+      <div data-dc-tpl="20" style="flex: 1 1 170px;">
+        <div data-dc-tpl="21" style="font-family: Archivo, system-ui, sans-serif; font-weight: 700; font-size: 10.5px; letter-spacing: 0.2em; text-transform: uppercase; color: rgb(199, 144, 100); margin-bottom: 16px;">Forløb og baggrund</div>
+        <div data-dc-tpl="22" style="display: flex; flex-direction: column; gap: 11px;">
+          <a data-dc-tpl="23" href="forloeb.dc.html" class="scp9 scp1" style="font-size: 15px; color: rgb(188, 174, 153); text-decoration: none; transition: color 0.3s cubic-bezier(0.22, 0.61, 0.36, 1), transform 0.3s cubic-bezier(0.22, 0.61, 0.36, 1);">Sådan foregår et forløb</a>
+          <a data-dc-tpl="24" href="resultater.dc.html" class="scp9 scp1" style="font-size: 15px; color: rgb(188, 174, 153); text-decoration: none; transition: color 0.3s cubic-bezier(0.22, 0.61, 0.36, 1), transform 0.3s cubic-bezier(0.22, 0.61, 0.36, 1);">Resultater</a>
+          <a data-dc-tpl="25" href="om-mike.dc.html" class="scp9 scp1" style="font-size: 15px; color: rgb(188, 174, 153); text-decoration: none; transition: color 0.3s cubic-bezier(0.22, 0.61, 0.36, 1), transform 0.3s cubic-bezier(0.22, 0.61, 0.36, 1);">Om Mike</a>
+          <a data-dc-tpl="26" href="viden.dc.html" class="scp9 scp1" style="font-size: 15px; color: rgb(188, 174, 153); text-decoration: none; transition: color 0.3s cubic-bezier(0.22, 0.61, 0.36, 1), transform 0.3s cubic-bezier(0.22, 0.61, 0.36, 1);">Viden</a>
         </div>
       </div>
 
-      <div data-dc-tpl="28" style="flex: 1 1 220px;">
-        <div data-dc-tpl="29" style="font-family: Archivo, system-ui, sans-serif; font-weight: 700; font-size: 10.5px; letter-spacing: 0.2em; text-transform: uppercase; color: rgb(199, 144, 100); margin-bottom: 16px;">Kontakt</div>
-        <div data-dc-tpl="30" style="display: flex; flex-direction: column; gap: 11px;">
-          <div data-dc-tpl="31" style="display: flex; flex-direction: column; gap: 10px; margin-bottom: 14px;">
-            <a data-dc-tpl="32" href="kontakt.dc.html" class="ma-book ma-book--fuld"><span data-dc-tpl="33">Book online nu</span><span data-dc-tpl="34" aria-hidden="true" style="font-size: 17px; line-height: 0;">→</span></a>
-            <a data-dc-tpl="35" href="https://ezme.io/c/XuD/fqVF" target="_blank" rel="noopener noreferrer" class="ma-book ma-book--direkte ma-book--fuld" aria-label="Book en online konsultation direkte i EmCares bookingportal — åbner i et nyt vindue"><span data-dc-tpl="36" aria-hidden="true" style="display: inline-flex;"><svg data-dc-tpl="37" width="17" height="17" viewBox="0 0 24 24" fill="currentColor"><path data-dc-tpl="38" d="M19.5,2h-1.5V.5c0-.276-.224-.5-.5-.5s-.5,.224-.5,.5v1.5H7V.5c0-.276-.224-.5-.5-.5s-.5,.224-.5,.5v1.5h-1.5C2.019,2,0,4.019,0,6.5v13c0,2.481,2.019,4.5,4.5,4.5h15c2.481,0,4.5-2.019,4.5-4.5V6.5c0-2.481-2.019-4.5-4.5-4.5ZM4.5,3h15c1.93,0,3.5,1.57,3.5,3.5v1.5H1v-1.5c0-1.93,1.57-3.5,3.5-3.5Zm15,20H4.5c-1.93,0-3.5-1.57-3.5-3.5V9H23v10.5c0,1.93-1.57,3.5-3.5,3.5Zm-.652-10.859c.192,.198,.188,.514-.01,.707l-6.596,6.424c-.484,.484-1.122,.727-1.762,.727s-1.281-.244-1.77-.732l-3.562-3.401c-.199-.19-.207-.507-.016-.707,.189-.2,.506-.208,.707-.016l3.569,3.409c.581,.582,1.562,.575,2.13,.008l6.601-6.429c.196-.191,.514-.189,.707,.01Z"></path></svg></span><span data-dc-tpl="39">Book online konsultation</span><span data-dc-tpl="40" aria-hidden="true" style="font-size: 15px; line-height: 0;">↗</span></a>
+      <div data-dc-tpl="27" style="flex: 1 1 220px;">
+        <div data-dc-tpl="28" style="font-family: Archivo, system-ui, sans-serif; font-weight: 700; font-size: 10.5px; letter-spacing: 0.2em; text-transform: uppercase; color: rgb(199, 144, 100); margin-bottom: 16px;">Kontakt</div>
+        <div data-dc-tpl="29" style="display: flex; flex-direction: column; gap: 11px;">
+          <div data-dc-tpl="30" style="display: flex; flex-direction: column; gap: 10px; margin-bottom: 14px;">
+            <a data-dc-tpl="31" href="kontakt.dc.html" class="ma-book ma-book--fuld"><span data-dc-tpl="32">Book online nu</span><span data-dc-tpl="33" aria-hidden="true" style="font-size: 17px; line-height: 0;">→</span></a>
+            <a data-dc-tpl="34" href="https://ezme.io/c/XuD/fqVF" target="_blank" rel="noopener noreferrer" class="ma-book ma-book--direkte ma-book--fuld" aria-label="Book en online konsultation direkte i EmCares bookingportal — åbner i et nyt vindue"><span data-dc-tpl="35" aria-hidden="true" style="display: inline-flex;"><svg data-dc-tpl="36" width="17" height="17" viewBox="0 0 24 24" fill="currentColor"><path data-dc-tpl="37" d="M19.5,2h-1.5V.5c0-.276-.224-.5-.5-.5s-.5,.224-.5,.5v1.5H7V.5c0-.276-.224-.5-.5-.5s-.5,.224-.5,.5v1.5h-1.5C2.019,2,0,4.019,0,6.5v13c0,2.481,2.019,4.5,4.5,4.5h15c2.481,0,4.5-2.019,4.5-4.5V6.5c0-2.481-2.019-4.5-4.5-4.5ZM4.5,3h15c1.93,0,3.5,1.57,3.5,3.5v1.5H1v-1.5c0-1.93,1.57-3.5,3.5-3.5Zm15,20H4.5c-1.93,0-3.5-1.57-3.5-3.5V9H23v10.5c0,1.93-1.57,3.5-3.5,3.5Zm-.652-10.859c.192,.198,.188,.514-.01,.707l-6.596,6.424c-.484,.484-1.122,.727-1.762,.727s-1.281-.244-1.77-.732l-3.562-3.401c-.199-.19-.207-.507-.016-.707,.189-.2,.506-.208,.707-.016l3.569,3.409c.581,.582,1.562,.575,2.13,.008l6.601-6.429c.196-.191,.514-.189,.707,.01Z"></path></svg></span><span data-dc-tpl="38">Book online konsultation</span><span data-dc-tpl="39" aria-hidden="true" style="font-size: 15px; line-height: 0;">↗</span></a>
           </div>
-          <p data-dc-tpl="41" style="margin: 0px 0px 12px; font-size: 13.5px; line-height: 1.6; color: rgb(140, 126, 107);">Den blå knap går direkte til EmCares bookingportal, hvor du booker en online konsultation.</p>
+          <p data-dc-tpl="40" style="margin: 0px 0px 12px; font-size: 13.5px; line-height: 1.6; color: rgb(140, 126, 107);">Den blå knap går direkte til EmCares bookingportal, hvor du booker en online konsultation.</p>
           
           
-            <a data-dc-tpl="43" href="mailto:ma@emcare.dk" class="scpa scp1" style="font-size: 15px; color: rgb(188, 174, 153); text-decoration: none;"><span class="sc-interp">ma@emcare.dk</span></a>
+            <a data-dc-tpl="42" href="mailto:ma@emcare.dk" class="scpa scp1" style="font-size: 15px; color: rgb(188, 174, 153); text-decoration: none;"><span class="sc-interp">ma@emcare.dk</span></a>
           
           
           
@@ -359,30 +339,30 @@
       </div>
     </div>
 
-    <div data-dc-tpl="50" style="margin-top: clamp(36px, 5vw, 52px); padding: 20px 22px; border-radius: 16px; background: rgba(255, 255, 255, 0.024); border: 1px solid rgba(224, 168, 124, 0.14); display: flex; gap: 14px; align-items: flex-start;">
-      <span data-dc-tpl="51" aria-hidden="true" style="flex-shrink: 0; width: 26px; height: 26px; border-radius: 8px; display: inline-flex; align-items: center; justify-content: center; background: rgba(207, 138, 79, 0.14); color: rgb(227, 168, 119); font-family: Archivo, system-ui, sans-serif; font-weight: 800; font-size: 14px;">!</span>
-      <p data-dc-tpl="52" style="margin: 0px; font-size: 14px; line-height: 1.65; color: rgb(140, 126, 107);">Online vejledning erstatter ikke en fysisk undersøgelse. Ved akutte, kraftige eller forværrede symptomer skal du kontakte egen læge, vagtlæge eller 112.</p>
+    <div data-dc-tpl="49" style="margin-top: clamp(36px, 5vw, 52px); padding: 20px 22px; border-radius: 16px; background: rgba(255, 255, 255, 0.024); border: 1px solid rgba(224, 168, 124, 0.14); display: flex; gap: 14px; align-items: flex-start;">
+      <span data-dc-tpl="50" aria-hidden="true" style="flex-shrink: 0; width: 26px; height: 26px; border-radius: 8px; display: inline-flex; align-items: center; justify-content: center; background: rgba(207, 138, 79, 0.14); color: rgb(227, 168, 119); font-family: Archivo, system-ui, sans-serif; font-weight: 800; font-size: 14px;">!</span>
+      <p data-dc-tpl="51" style="margin: 0px; font-size: 14px; line-height: 1.65; color: rgb(140, 126, 107);">Online vejledning erstatter ikke en fysisk undersøgelse. Ved akutte, kraftige eller forværrede symptomer skal du kontakte egen læge, vagtlæge eller 112.</p>
     </div>
 
     
-    <div data-dc-tpl="53" style="margin-top: clamp(28px, 4vw, 40px); display: flex; flex-wrap: wrap; gap: 16px 22px; align-items: center;">
-      <a data-dc-tpl="54" href="https://emcare.dk" rel="noopener" class="scp1" style="flex-shrink: 0; display: block; width: 150px; border-radius: 12px; overflow: hidden; border: 1px solid rgba(224, 168, 124, 0.2);">
-        <picture data-dc-tpl="55" style="display: contents;"><source data-dc-tpl="56" type="image/avif" sizes="150px" srcset="assets/emcare-sundhed-180.avif 180w, assets/emcare-sundhed-300.avif 300w"><source data-dc-tpl="57" type="image/webp" sizes="150px" srcset="assets/emcare-sundhed-180.webp 180w, assets/emcare-sundhed-300.webp 300w"><img data-dc-tpl="58" src="assets/emcare-sundhed.webp" alt="EmCare Sundhed" width="150" height="86" loading="lazy" decoding="async" sizes="150px" style="display: block; width: 100%; height: auto;"></picture>
+    <div data-dc-tpl="52" style="margin-top: clamp(28px, 4vw, 40px); display: flex; flex-wrap: wrap; gap: 16px 22px; align-items: center;">
+      <a data-dc-tpl="53" href="https://emcare.dk" rel="noopener" class="scp1" style="flex-shrink: 0; display: block; width: 150px; border-radius: 12px; overflow: hidden; border: 1px solid rgba(224, 168, 124, 0.2);">
+        <picture data-dc-tpl="54" style="display: contents;"><source data-dc-tpl="55" type="image/avif" sizes="150px" srcset="assets/emcare-sundhed-180.avif 180w, assets/emcare-sundhed-300.avif 300w"><source data-dc-tpl="56" type="image/webp" sizes="150px" srcset="assets/emcare-sundhed-180.webp 180w, assets/emcare-sundhed-300.webp 300w"><img data-dc-tpl="57" src="assets/emcare-sundhed.webp" alt="EmCare Sundhed" width="150" height="86" loading="lazy" decoding="async" sizes="150px" style="display: block; width: 100%; height: auto;"></picture>
       </a>
-      <p data-dc-tpl="59" style="margin: 0px; flex: 1 1 240px; font-size: 14.5px; line-height: 1.65; color: rgb(140, 126, 107);">Konsultationer i samarbejde med EmCare Sundhed — med og uden lægehenvisning.</p>
+      <p data-dc-tpl="58" style="margin: 0px; flex: 1 1 240px; font-size: 14.5px; line-height: 1.65; color: rgb(140, 126, 107);">Konsultationer i samarbejde med EmCare Sundhed — med og uden lægehenvisning.</p>
     </div>
 
-    <div data-dc-tpl="60" style="margin-top: clamp(28px, 4vw, 40px); padding: 22px 0px clamp(28px, 4vw, 36px); border-top: 1px solid rgba(224, 168, 124, 0.12); display: flex; flex-wrap: wrap; gap: 16px 26px; align-items: center; justify-content: space-between;">
-      <span data-dc-tpl="61" style="font-size: 13.5px; color: rgb(140, 126, 107);"><span class="sc-interp">© 2026 Mike Adelholm</span></span>
-      <span data-dc-tpl="62" style="display: flex; flex-wrap: wrap; gap: 22px; align-items: center;">
-        <a data-dc-tpl="63" href="privatliv.dc.html" class="scpa scp1" style="font-size: 13.5px; color: rgb(140, 126, 107); text-decoration: none;">Privatlivspolitik</a>
-        <a data-dc-tpl="64" href="kontakt.dc.html" class="scpa scp1" style="font-size: 13.5px; color: rgb(140, 126, 107); text-decoration: none;">Kontakt</a>
-        <span data-dc-tpl="65" style="display: flex; gap: 12px;">
-          <a data-dc-tpl="66" href="https://www.facebook.com/share/1DQqmymvyx/" target="_blank" rel="noopener noreferrer" aria-label="Mike Adelholm på Facebook — åbner i et nyt vindue" class="scpb scp1" style="display: inline-flex; align-items: center; justify-content: center; width: 32px; height: 32px; border-radius: 50%; background: rgba(255, 255, 255, 0.035); border: 1px solid rgba(224, 168, 124, 0.24); color: rgb(24, 119, 242); transition: transform 0.3s cubic-bezier(0.22, 0.61, 0.36, 1), border-color 0.3s;">
-            <svg data-dc-tpl="67" width="15" height="15" viewBox="0 0 300.00 298.00" fill="currentColor" aria-hidden="true"><g data-dc-tpl="68" transform="translate(0.00 299.00) scale(1 -1)"><path data-dc-tpl="69" d="M300 149Q300 112 283.5 80.5Q267 49 238.0 27.5Q209 6 173 1V105H208L215 149H173V177Q173 187 179.0 193.5Q185 200 198 200H217V237L206 238Q193 240 183 240Q157 240 142.0 224.5Q127 209 127 182V149H89V105H127V1Q91 6 62.0 27.5Q33 49 16.5 80.5Q0 112 0 149Q0 190 20.0 224.5Q40 259 74.5 279.0Q109 299 150.0 299.0Q191 299 225.5 279.0Q260 259 280.0 224.5Q300 190 300 149Z"></path></g></svg>
+    <div data-dc-tpl="59" style="margin-top: clamp(28px, 4vw, 40px); padding: 22px 0px clamp(28px, 4vw, 36px); border-top: 1px solid rgba(224, 168, 124, 0.12); display: flex; flex-wrap: wrap; gap: 16px 26px; align-items: center; justify-content: space-between;">
+      <span data-dc-tpl="60" style="font-size: 13.5px; color: rgb(140, 126, 107);"><span class="sc-interp">© 2026 Mike Adelholm</span></span>
+      <span data-dc-tpl="61" style="display: flex; flex-wrap: wrap; gap: 22px; align-items: center;">
+        <a data-dc-tpl="62" href="privatliv.dc.html" class="scpa scp1" style="font-size: 13.5px; color: rgb(140, 126, 107); text-decoration: none;">Privatlivspolitik</a>
+        <a data-dc-tpl="63" href="kontakt.dc.html" class="scpa scp1" style="font-size: 13.5px; color: rgb(140, 126, 107); text-decoration: none;">Kontakt</a>
+        <span data-dc-tpl="64" style="display: flex; gap: 12px;">
+          <a data-dc-tpl="65" href="https://www.facebook.com/share/1DQqmymvyx/" target="_blank" rel="noopener noreferrer" aria-label="Mike Adelholm på Facebook — åbner i et nyt vindue" class="scpb scp1" style="display: inline-flex; align-items: center; justify-content: center; width: 32px; height: 32px; border-radius: 50%; background: rgba(255, 255, 255, 0.035); border: 1px solid rgba(224, 168, 124, 0.24); color: rgb(24, 119, 242); transition: transform 0.3s cubic-bezier(0.22, 0.61, 0.36, 1), border-color 0.3s;">
+            <svg data-dc-tpl="66" width="15" height="15" viewBox="0 0 300.00 298.00" fill="currentColor" aria-hidden="true"><g data-dc-tpl="67" transform="translate(0.00 299.00) scale(1 -1)"><path data-dc-tpl="68" d="M300 149Q300 112 283.5 80.5Q267 49 238.0 27.5Q209 6 173 1V105H208L215 149H173V177Q173 187 179.0 193.5Q185 200 198 200H217V237L206 238Q193 240 183 240Q157 240 142.0 224.5Q127 209 127 182V149H89V105H127V1Q91 6 62.0 27.5Q33 49 16.5 80.5Q0 112 0 149Q0 190 20.0 224.5Q40 259 74.5 279.0Q109 299 150.0 299.0Q191 299 225.5 279.0Q260 259 280.0 224.5Q300 190 300 149Z"></path></g></svg>
           </a>
-          <a data-dc-tpl="70" href="https://www.instagram.com/mikeadelholm?igsi=MWw2cWpnNnl2amw0eA%3D%3D" target="_blank" rel="noopener noreferrer" aria-label="Mike Adelholm på Instagram — åbner i et nyt vindue" class="scpb scp1" style="display: inline-flex; align-items: center; justify-content: center; width: 32px; height: 32px; border-radius: 50%; background: rgba(255, 255, 255, 0.035); border: 1px solid rgba(224, 168, 124, 0.24); transition: transform 0.3s cubic-bezier(0.22, 0.61, 0.36, 1), border-color 0.3s;">
-            <svg data-dc-tpl="71" width="15" height="15" viewBox="0 0 300.00 300.00" aria-hidden="true"><defs data-dc-tpl="72"><linearGradient data-dc-tpl="73" id="igGradFooter" x1="0%" y1="100%" x2="100%" y2="0%"><stop data-dc-tpl="74" offset="0%" stop-color="#f9ce34"></stop><stop data-dc-tpl="75" offset="30%" stop-color="#ee2a7b"></stop><stop data-dc-tpl="76" offset="100%" stop-color="#6228d7"></stop></linearGradient></defs><g data-dc-tpl="77" transform="translate(-0.00 300.00) scale(1 -1)"><path data-dc-tpl="78" fill="url(#igGradFooter)" d="M150 273Q192 273 211 272Q241 271 256.0 256.0Q271 241 272 211Q273 192 273.0 150.0Q273 108 272 89Q271 59 256.0 44.0Q241 29 211 28Q192 27 150.0 27.0Q108 27 89 28Q59 29 44.0 44.0Q29 59 28 89Q27 108 27.0 150.0Q27 192 28 211Q29 241 44.0 256.0Q59 271 89 272Q108 273 150 273ZM150 300Q108 300 88 299Q48 297 25.5 274.5Q3 252 1 212Q0 192 0.0 150.0Q0 108 1 88Q3 48 25.5 25.5Q48 3 88 1Q108 0 150.0 0.0Q192 0 212 1Q252 3 274.5 25.5Q297 48 299 88Q300 108 300.0 150.0Q300 192 299 212Q297 252 274.5 274.5Q252 297 212 299Q192 300 150 300ZM150 227Q129 227 111.5 216.5Q94 206 83.5 188.5Q73 171 73.0 150.0Q73 129 83.5 111.5Q94 94 111.5 83.5Q129 73 150.0 73.0Q171 73 188.5 83.5Q206 94 216.5 111.5Q227 129 227.0 150.0Q227 171 216.5 188.5Q206 206 188.5 216.5Q171 227 150 227ZM150 100Q129 100 114.5 114.5Q100 129 100.0 150.0Q100 171 114.5 185.5Q129 200 150.0 200.0Q171 200 185.5 185.5Q200 171 200.0 150.0Q200 129 185.5 114.5Q171 100 150 100ZM212 230Q212 223 217.5 217.5Q223 212 230.5 212.0Q238 212 243.0 217.5Q248 223 248.0 230.5Q248 238 243.0 243.0Q238 248 230.5 248.0Q223 248 217.5 243.0Q212 238 212 230Z"></path></g></svg>
+          <a data-dc-tpl="69" href="https://www.instagram.com/mikeadelholm?igsi=MWw2cWpnNnl2amw0eA%3D%3D" target="_blank" rel="noopener noreferrer" aria-label="Mike Adelholm på Instagram — åbner i et nyt vindue" class="scpb scp1" style="display: inline-flex; align-items: center; justify-content: center; width: 32px; height: 32px; border-radius: 50%; background: rgba(255, 255, 255, 0.035); border: 1px solid rgba(224, 168, 124, 0.24); transition: transform 0.3s cubic-bezier(0.22, 0.61, 0.36, 1), border-color 0.3s;">
+            <svg data-dc-tpl="70" width="15" height="15" viewBox="0 0 300.00 300.00" aria-hidden="true"><defs data-dc-tpl="71"><linearGradient data-dc-tpl="72" id="igGradFooter" x1="0%" y1="100%" x2="100%" y2="0%"><stop data-dc-tpl="73" offset="0%" stop-color="#f9ce34"></stop><stop data-dc-tpl="74" offset="30%" stop-color="#ee2a7b"></stop><stop data-dc-tpl="75" offset="100%" stop-color="#6228d7"></stop></linearGradient></defs><g data-dc-tpl="76" transform="translate(-0.00 300.00) scale(1 -1)"><path data-dc-tpl="77" fill="url(#igGradFooter)" d="M150 273Q192 273 211 272Q241 271 256.0 256.0Q271 241 272 211Q273 192 273.0 150.0Q273 108 272 89Q271 59 256.0 44.0Q241 29 211 28Q192 27 150.0 27.0Q108 27 89 28Q59 29 44.0 44.0Q29 59 28 89Q27 108 27.0 150.0Q27 192 28 211Q29 241 44.0 256.0Q59 271 89 272Q108 273 150 273ZM150 300Q108 300 88 299Q48 297 25.5 274.5Q3 252 1 212Q0 192 0.0 150.0Q0 108 1 88Q3 48 25.5 25.5Q48 3 88 1Q108 0 150.0 0.0Q192 0 212 1Q252 3 274.5 25.5Q297 48 299 88Q300 108 300.0 150.0Q300 192 299 212Q297 252 274.5 274.5Q252 297 212 299Q192 300 150 300ZM150 227Q129 227 111.5 216.5Q94 206 83.5 188.5Q73 171 73.0 150.0Q73 129 83.5 111.5Q94 94 111.5 83.5Q129 73 150.0 73.0Q171 73 188.5 83.5Q206 94 216.5 111.5Q227 129 227.0 150.0Q227 171 216.5 188.5Q206 206 188.5 216.5Q171 227 150 227ZM150 100Q129 100 114.5 114.5Q100 129 100.0 150.0Q100 171 114.5 185.5Q129 200 150.0 200.0Q171 200 185.5 185.5Q200 171 200.0 150.0Q200 129 185.5 114.5Q171 100 150 100ZM212 230Q212 223 217.5 217.5Q223 212 230.5 212.0Q238 212 243.0 217.5Q248 223 248.0 230.5Q248 238 243.0 243.0Q238 248 230.5 248.0Q223 248 217.5 243.0Q212 238 212 230Z"></path></g></svg>
           </a>
         </span>
       </span>
@@ -398,7 +378,6 @@
 <main id="hovedindhold" style="animation:maPageIn .5s cubic-bezier(.16,1,.3,1) both;">
 
   <section data-screen-label="Banner" style="position:relative;overflow:hidden;background:var(--ink-1000);padding:clamp(112px,13vw,158px) 0 clamp(44px,5.5vw,66px);">
-    <div data-ambient="" aria-hidden="true" style="position:absolute;top:-210px;right:-130px;width:620px;height:620px;border-radius:50%;background:radial-gradient(circle,rgba(196,127,71,.26),transparent 66%);pointer-events:none;animation:maPulse 11s ease-in-out infinite;"></div>
     <div style="position:relative;max-width:1180px;margin:0 auto;padding:0 clamp(20px,4vw,32px);">
       <div data-reveal="0" style="max-width:760px;">
         <nav aria-label="Brødkrumme" style="margin-bottom:22px;font-size:13.5px;color:var(--n-600);">
@@ -408,7 +387,7 @@
           <span aria-hidden="true" style="width:34px;height:1.5px;background:linear-gradient(90deg,#cf8a4f,rgba(207,138,79,0));"></span>
           <span style="font-family:'Archivo',system-ui,sans-serif;font-weight:700;font-size:11px;letter-spacing:.28em;text-transform:uppercase;color:var(--copper-250-text);">Resultater</span>
         </div>
-        <h1 style="font-family:'Archivo',system-ui,sans-serif;font-weight:900;font-size:clamp(34px,4.8vw,60px);line-height:1.16;letter-spacing:-.018em;text-transform:uppercase;color:var(--bone-000);margin:0 0 22px;">Kun det, <span style="font-style:italic;background:linear-gradient(120deg,var(--grad-bronze-1),var(--grad-bronze-2) 50%,var(--grad-bronze-3));background-size:100% auto;-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;color:transparent;">jeg kan stå på mål for.</span></h1>
+        <h1 style="font-family:'Archivo',system-ui,sans-serif;font-weight:900;font-size:clamp(34px,4.8vw,60px);line-height:1.16;letter-spacing:-.018em;text-transform:uppercase;color:var(--bone-000);margin:0 0 22px;">Kun det, <span style="color:var(--copper-150-text);">jeg kan stå på mål for.</span></h1>
         <p style="margin:0;max-width:620px;font-size:clamp(16.5px,1.4vw,18.5px);line-height:1.62;color:var(--n-350);">Her finder du anmeldelser, jeg har fået lov til at bruge, og anonymiserede eksempler på forløb. Ingen opdigtede tal, ingen lånte billeder og ingen løfter om, hvad du kommer til at opnå.</p>
       </div>
     </div>
@@ -512,7 +491,6 @@
   </section>
 
   <section data-screen-label="CTA" style="position:relative;overflow:hidden;padding:clamp(60px,8vw,104px) 0;background:linear-gradient(180deg,var(--ink-1000),var(--ink-950));border-top:1px solid rgba(224,168,124,.1);">
-    <div data-ambient="" aria-hidden="true" style="position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:720px;height:520px;border-radius:50%;background:radial-gradient(circle,rgba(196,127,71,.2),transparent 64%);pointer-events:none;animation:maPulse 10s ease-in-out infinite;"></div>
     <div data-reveal="0" style="position:relative;max-width:720px;margin:0 auto;padding:0 clamp(20px,4vw,32px);text-align:center;">
       <h2 style="font-family:'Archivo',system-ui,sans-serif;font-weight:900;font-size:clamp(26px,3.6vw,44px);line-height:1.18;letter-spacing:-.015em;text-transform:uppercase;color:var(--bone-000);margin:0 0 18px;">Dit forløb bliver dit eget</h2>
       <p style="margin:0 auto 30px;max-width:520px;font-size:17px;line-height:1.62;color:var(--n-350);">Andres resultater siger ikke så meget om dine. Lad os tale om dit udgangspunkt i stedet.</p>
