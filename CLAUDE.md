@@ -29,11 +29,18 @@ ligger den gamle udgave stadig i `<div id="dc-prerender">`.
 | Titler, beskrivelser, canonical, domæne | `tools/build-meta.py` |
 | Farver, skrift, afstande | `_ds/…/tokens/` |
 | Fælles regler for fragmenter | `_ds/…/components.css` |
-| Kort og knapper (alle sider) | `_ds/…/components.css`: `data-bronze` = mørkt kort med kobber-hårstreg, `data-plate` = kobberplade (kun graferne), `.ma-book` = eneste kobberknap, `.ma-book--direkte` = rolig EmCare-knap med ↗ |
+| Kort og knapper (alle sider) | `_ds/…/components.css`: `data-bronze` = mørkt kort med kant og skær i sidens accent, `data-plate` = kobberplade (forsidens grafer), `data-lift` = hover-løft på andre flader, `.ma-book` = kobber (Book en samtale), `.ma-book--direkte` = bordeaux (Vælg tid i kalenderen ↗) |
 
-**Unslop-pas 2026-11-19:** kobber er forbeholdt primærknappen og graferne. Ingen
-glød, glans-løkker, radiale blobs, kornfilter eller gradient-tekst. Lav ikke
-kortene om til kobberplader igen, og tilføj ikke uendelige animationer.
+**Farvesystem (2026-11-19, Lasses beslutning efter unslop-passet):** kobber =
+generelt + primærknap · blå = Styrke & performance · grøn = Smerter & genoptræning ·
+bordeaux = EmCare. Styrke- og Smerter-siden farver tokens om i deres `data-page-css`
+(blokken "Univers"), så hele siden skifter univers — ret farverne dér. Forsidens
+vej-kort er fyldt blå/grøn. Hover-løft og lysende kant er tilladt; uendelige
+animationer, glans-løkker, kornfilter og parallax er det ikke.
+Highlight-ordet i hver h1 har klassen `.ma-hl` (Cormorant Garamond kursiv, almindelige
+bogstaver — Lasses valg 2026-11-19, erstatter august-beslutningen om Archivo kursiv) — brug den på nye sider. Forsidens "Tilgang" er en trin-rejse
+(`.ma-journey` i index.html's data-page-css): nittede, let skæve kort og en stiplet
+sti, der tegner sig én gang (data-draw på en <mask>-sti, se site.js).
 
 ## Værktøjer i tools/
 `build-meta.py` (head, tokens/bundle.css, sitemap.xml, robots.txt — idempotent) ·

@@ -17,7 +17,7 @@
   var io = 'IntersectionObserver' in window ? new IntersectionObserver(function (entries) {
     entries.forEach(function (e) {
       if (!e.isIntersecting) return;
-      show(e.target);
+      show(e.target._maDraw || e.target);
       io.unobserve(e.target);
     });
   }, { rootMargin: '0px 0px -8% 0px', threshold: 0.08 }) : null;
@@ -27,6 +27,13 @@
     el.addEventListener('transitionend', function clear() {
       el.style.willChange = 'auto';
       el.removeEventListener('transitionend', clear);
+      if (kind === 'reveal') {
+        /* Giv elementet sin egen transition/transform tilbage, så hover-
+           løftet i components.css (kort) kan tage over efter reveal. */
+        el.style.transition = el.dataset.maTr || '';
+        el.style.transform = el.dataset.maT || '';
+        el.setAttribute('data-ma-done', '');
+      }
     });
     if (kind === 'draw') {
       el.style.strokeDashoffset = '0';
@@ -55,6 +62,8 @@
       /* Kun opacity og transform animeres. Den tidligere blur() kunne ikke
          køre på compositoren og tvang en genoptegning af hele elementet i
          hver frame. */
+      el.dataset.maTr = el.style.transition;
+      el.dataset.maT = el.style.transform;
       el.style.opacity = '0';
       el.style.transform = 'translateY(18px)';
       el.style.willChange = 'opacity, transform';
@@ -72,7 +81,11 @@
       el.style.strokeDasharray = len;
       el.style.strokeDashoffset = len;
       el.style.transition = 'stroke-dashoffset ' + dur + 'ms ' + EASE + ' ' + d + 'ms';
-      io.observe(el);
+      /* En sti inde i en <mask> tegnes ikke selv og har ingen boks, som
+         IntersectionObserver kan se — så den ydre svg observeres i stedet. */
+      var host = el.closest('mask') ? el.ownerSVGElement : el;
+      if (host !== el) host._maDraw = el;
+      io.observe(host);
     });
 
     document.querySelectorAll('[data-grow]').forEach(function (el) {

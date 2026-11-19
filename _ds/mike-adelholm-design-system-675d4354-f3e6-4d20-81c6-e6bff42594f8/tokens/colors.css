@@ -150,6 +150,21 @@
   --blue-accent-text:#5b93cf;
   --green-accent-text:#4fa87c;
 
+  /* ── Sidens accent (kort, ikoner, tal, kanter) ──
+     Kobber på de almindelige sider. Styrke & performance og Smerter &
+     genoptræning sætter deres egen blå/grønne accent i data-page-css, så
+     kort, ikoner og tal skifter univers uden at markup'et ændres. */
+  --accent-rgb:207,138,79;
+  --accent-strong:#d99a63;     /* ikoner og tal — mættet, ikke bleg */
+  --accent-deep:#a5612f;
+  /* Bordeaux: den direkte booking hos EmCare. Egen farve, så den ikke
+     forveksles med kobberknappen eller med de to universers blå/grøn. */
+  --bordeaux-1:#8e2440;
+  --bordeaux-2:#5c1428;
+  --bordeaux-text:#f7e9ec;
+  --bordeaux-rgb:142,36,64;
+  --bordeaux-accent-text:#ec8fa5;  /* bordeaux som tekst på sidens bund */
+
   --border-card:var(--line-copper-16);
   --border-card-hover:var(--line-copper-34);
   --border-field:var(--line-copper-22);
@@ -281,6 +296,10 @@
   --link-hover:#6b4020;
   --blue-accent-text:#1c3f8a;
   --green-accent-text:#0a5c3d;
+  --accent-rgb:140,84,41;
+  --accent-strong:#8c5429;
+  --accent-deep:#6b4020;
+  --bordeaux-accent-text:#8e2440;
 }
 
 /* Temaknappens to tilstande (SiteNav): begge ligger altid i DOM'et, CSS

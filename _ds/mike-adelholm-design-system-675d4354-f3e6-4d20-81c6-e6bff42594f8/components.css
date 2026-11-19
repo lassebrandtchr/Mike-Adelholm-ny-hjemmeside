@@ -36,33 +36,52 @@
 }
 
 /* ═══ Kort (data-bronze) ═══
-   Navnet er historisk: kortene var kobberplader. Kobberet er nu forbeholdt
-   den primære bookingknap og grafen på forsiden (data-plate herunder), så
-   resten af kortene er mørke flader med en kobber-hårstreg. Reglerne er
-   !important, fordi kortene har deres gamle kobberbaggrund i style-
+   Navnet er historisk: kortene var fyldte kobberplader. Nu er de mørke
+   flader med en tydelig kant og et svagt skær i sidens accent — kobber på
+   de almindelige sider, blå på Styrke, grøn på Smerter (--accent-rgb sættes
+   pr. side). Ikonerne står i en farvet flise, så de ses med det samme.
+   !important, fordi kortene stadig har deres gamle kobberbaggrund i style-
    attributten, og dc-runtimet omskriver den gennem React. */
 [data-bronze]{
-  background:rgba(var(--glass-rgb),.035)!important;
-  border:1px solid var(--line-copper-16)!important;
+  background:linear-gradient(160deg,rgba(var(--accent-rgb),.17),rgba(var(--glass-rgb),.025) 62%)!important;
+  border:1px solid rgba(var(--accent-rgb),.46)!important;
   box-shadow:none!important;
   color:var(--n-400)!important;
-  transform:none!important;
-}
-a[data-bronze],details[data-bronze]{transition:background-color .2s var(--ease),border-color .2s var(--ease);}
-a[data-bronze]:hover,a[data-bronze]:focus-visible,details[data-bronze][open]{
-  background:rgba(var(--glass-rgb),.06)!important;
-  border-color:var(--line-copper-30)!important;
 }
 /* Tekst, der var sat mørk til kobberpladen, bliver overskriftsfarve. */
 [data-bronze] [style*="ink-650"]:not([style*="gradient"]){color:var(--bone-050)!important}
 [data-bronze] [data-tile]{
-  background:rgba(var(--glass-rgb),.05)!important;
-  border:1px solid var(--line-copper-22)!important;
+  background:rgba(var(--accent-rgb),.16)!important;
+  border:1px solid rgba(var(--accent-rgb),.5)!important;
 }
-/* Ikoner tegnet med en fast kobbertone følger temaets kobber, så de også
-   står skarpt på lys bund. currentColor- og var()-ikoner er urørte. */
-[data-bronze] svg[stroke^="#"]{stroke:var(--copper-150-text)!important}
-[data-bronze] svg[fill^="#"]{fill:var(--copper-150-text)!important}
+/* Ikoner tegnet med en fast kobbertone følger sidens accent og står
+   mættet — ikke blegt — i begge temaer. React skriver style om til
+   "fill: rgb(…)", så der matches på "fill"/"stroke", ikke på "#". */
+[data-bronze] svg[stroke^="#"],
+[data-bronze] svg[style*="stroke"]{stroke:var(--accent-strong)!important}
+[data-bronze] svg[fill^="#"],
+[data-bronze] svg[style*="fill"],
+[data-bronze] [data-tile] svg:not([fill="none"]){fill:var(--accent-strong)!important}
+[data-bronze] [data-tile] svg{width:26px;height:26px}
+
+/* ═══ Hover: kortet løfter sig, og kanten lyser op ═══
+   Gælder alle kort. Løftet bruger egenskaben translate, så det ikke slås
+   sammen med reveal-animationens transform. Mens et kort venter på sin
+   reveal (data-ma-kind="reveal" uden data-ma-done), styrer site.js dets
+   transition — derfor :not(...). Ingen løkker: kun hover og tryk. */
+:is([data-bronze],[data-blue],[data-green],[data-lift]):not([data-ma-kind="reveal"]:not([data-ma-done])){
+  transition:translate .28s cubic-bezier(.2,.7,.2,1),rotate .35s cubic-bezier(.2,.7,.2,1),border-color .28s ease-out,box-shadow .28s ease-out,background-color .28s ease-out!important;
+}
+:is([data-bronze],[data-lift]):hover,
+:is(a,details)[data-bronze]:focus-visible{
+  translate:0 -4px;
+  border-color:rgba(var(--accent-rgb),.85)!important;
+  box-shadow:0 20px 40px -26px rgba(var(--accent-rgb),.55),0 0 0 1px rgba(var(--accent-rgb),.2)!important;
+}
+:is(a[data-bronze],a[data-blue],a[data-green]):active{translate:0 -1px;}
+@media (prefers-reduced-motion:reduce){
+  :is([data-bronze],[data-blue],[data-green],[data-lift]):hover{translate:none!important}
+}
 
 /* ═══ Kobberplade (data-plate) ═══
    Sidens ene rigtige moment: grafen "Styrke udvikles over tid" på forsiden.
@@ -90,11 +109,11 @@ a[data-bronze]:hover,a[data-bronze]:focus-visible,details[data-bronze][open]{
    .ma-book            Kobber. Fører til spørgsmålene på kontaktsiden, hvor
                        Mike vender tilbage med et forslag til en tid. Den
                        eneste kobberknap — den primære handling.
-   .ma-book--direkte   Rolig sekundærknap med ↗. Går direkte til EmCares
-                       bookingportal og en online konsultation. Pilen og
+   .ma-book--direkte   Bordeaux med ↗. Går direkte til EmCares
+                       bookingportal, hvor man selv vælger en tid. Pilen og
                        aria-label fortæller, at man forlader sitet.
 
-   Ingen glød, ingen glans-løkker: hover er et lille tonetrin, tryk en lille
+   Ingen glans-løkker: hover er et tonetrin og en blød skygge, tryk en lille
    skalering. Reglerne ligger her, fordi knapperne findes på alle sider og i
    fragmenterne, og fordi dc-runtimet omskriver style gennem React. */
 
@@ -127,46 +146,48 @@ a[data-bronze]:hover,a[data-bronze]:focus-visible,details[data-bronze][open]{
 .ma-book:active{transform:scale(.98);}
 .ma-book:focus-visible{outline:2px solid #f3c79b;outline-offset:3px;}
 
-/* ── Rolige knapper: direkte booking hos EmCare og øvrige sekundære ─────── */
-.ma-book--direkte,
+/* ── Bordeaux: direkte booking hos EmCare ───────────────────────────────
+   Egen farve, så den aldrig forveksles med kobberknappen eller med de to
+   universers blå/grøn. Samme farver i begge temaer og i dok/menu/sidefod. */
+.ma-book--direkte{
+  color:var(--bordeaux-text);
+  background:linear-gradient(135deg,var(--bordeaux-1),var(--bordeaux-2));
+  border-color:rgba(255,255,255,.12);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.14),0 8px 20px -14px rgba(0,0,0,.7);
+}
+.ma-book--direkte:hover,
+.ma-book--direkte:focus-visible{
+  color:#fff;
+  filter:brightness(1.12);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.18),0 14px 28px -16px rgba(var(--bordeaux-rgb),.8);
+}
+.ma-book--direkte:focus-visible{outline:2px solid #d4687f;outline-offset:3px;}
+
+/* ── Rolig sekundærknap (fx "Se hvordan et forløb foregår") ──────────── */
 .ma-book--rolig{
   color:var(--bone-050);
   background:rgba(var(--glass-rgb),.04);
-  border-color:var(--line-copper-30);
+  border-color:rgba(var(--accent-rgb),.4);
   box-shadow:none;
+  font-weight:700;
+  font-size:13px;
 }
-.ma-book--rolig{font-weight:700;font-size:13px;}
-.ma-book--direkte:hover,
-.ma-book--direkte:focus-visible,
 .ma-book--rolig:hover,
 .ma-book--rolig:focus-visible{
   color:var(--bone-000);
   filter:none;
-  background:rgba(var(--glass-rgb),.08);
-  border-color:var(--line-copper-34);
+  background:rgba(var(--accent-rgb),.12);
+  border-color:rgba(var(--accent-rgb),.75);
 }
-.ma-book--direkte:focus-visible,
 .ma-book--rolig:focus-visible{outline:2px solid #cf8a4f;}
 /* Navigationen (dok og menu) og sidefoden er mørke i begge temaer, så den
    rolige knap får faste lyse farver dér i stedet for temaets. */
-header .ma-book--direkte,
-[role="dialog"] .ma-book--direkte,
 header .ma-book--rolig,
 [role="dialog"] .ma-book--rolig,
-footer .ma-book--direkte,
 footer .ma-book--rolig{color:#f1e7d7;background:rgba(255,255,255,.04);border-color:rgba(224,168,124,.3);}
-header .ma-book--direkte:hover,
-[role="dialog"] .ma-book--direkte:hover,
-header .ma-book--direkte:focus-visible,
-[role="dialog"] .ma-book--direkte:focus-visible,
 header .ma-book--rolig:hover,
 [role="dialog"] .ma-book--rolig:hover,
-header .ma-book--rolig:focus-visible,
-[role="dialog"] .ma-book--rolig:focus-visible,
-footer .ma-book--direkte:hover,
-footer .ma-book--direkte:focus-visible,
-footer .ma-book--rolig:hover,
-footer .ma-book--rolig:focus-visible{color:#f3ead9;background:rgba(255,255,255,.08);border-color:rgba(224,168,124,.34);}
+footer .ma-book--rolig:hover{color:#f3ead9;background:rgba(255,255,255,.08);border-color:rgba(224,168,124,.5);}
 
 /* ── Størrelser og layout ─────────────────────────────────────────────────── */
 .ma-book--stor{min-height:56px;padding:18px 28px;font-size:14px;border-radius:14px;}
@@ -194,4 +215,20 @@ footer .ma-book--rolig:focus-visible{color:#f3ead9;background:rgba(255,255,255,.
 
 @media (prefers-reduced-motion:reduce){
   .ma-book:active{transform:none;}
+}
+
+/* ═══ Highlight-ord i overskrifter (.ma-hl) ═══
+   Det farvede stykke af en h1 står i Cormorant Garamond kursiv med
+   almindelige bogstaver — en skrå, elegant modvægt til de fede Archivo-
+   versaler. Garamond har små bogstaver og lav x-højde, så den skaleres op
+   for at stå i højde med versalerne ved siden af. */
+.ma-hl{
+  font-family:'Cormorant Garamond',Garamond,'Times New Roman',serif;
+  font-style:italic;
+  font-weight:600;
+  text-transform:none;
+  letter-spacing:-.005em;
+  font-size:1.28em;
+  line-height:.9;
+  padding-right:.08em;   /* kursiven hælder ud over sin egen kant */
 }
