@@ -478,6 +478,9 @@ if (AXE) {
   for (const path of PAGES) {
     await page.goto(`${BASE}/${path}`, { waitUntil: 'networkidle' });
     await page.waitForSelector('#dc-root main, #dc-root footer');
+    /* Vent på, at reveal-overgangene er færdige: axe måler farven midt i en
+       opacity-overgang som for lav kontrast (falsk positiv). */
+    await page.waitForFunction(() => document.getAnimations().length === 0, null, { timeout: 4000 }).catch(() => {});
     /* evaluate frem for addScriptTag: sidens CSP tillader ikke inline script. */
     await page.evaluate(AXE);
     const res = await page.evaluate(() => axe.run(document.getElementById('dc-root'), {

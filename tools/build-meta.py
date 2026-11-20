@@ -358,6 +358,8 @@ def build_head(page: str, meta: dict, page_style: str) -> str:
         "     tillader ikke 'unsafe-inline'. Ikke defer/async: skal køre og sætte",
         "     data-theme, før noget når at male. -->",
         '<script src="theme-init.js"></script>',
+        "<!-- Kort → underside: dæk ved ankomst, før første maling (se page-open.js). -->",
+        '<script src="page-open.js"></script>',
         "",
         '<meta property="og:type" content="website">',
         f'<meta property="og:site_name" content="{esc(SITE_NAME)}">',
