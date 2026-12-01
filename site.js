@@ -143,6 +143,53 @@
     /* Kommer React aldrig, bliver reservekopien stående — den er brugbar. */
   }
 
+  /* ── FAQ: blød fold ud og ind ─────────────────────────────────────────
+     <details> kan ikke animeres med CSS i alle browsere, så højden animeres
+     her. Lytteren sidder på document og virker derfor også, efter at React
+     har overtaget fra den pre-renderede kopi. Et klik midt i en animation
+     vender den fra den højde, svaret har lige nu. */
+  var FAQ_TIME = { duration: 380, easing: 'cubic-bezier(.22,.8,.24,1)', fill: 'forwards' };
+
+  function toggleFaq(box, summary) {
+    var body = box.querySelector('.ma-faq__a');
+    var opening = !box.open || box.hasAttribute('data-closing');
+    var from = box.offsetHeight;
+    var fadeFrom = box.open ? getComputedStyle(body).opacity : 0;
+    if (box._maAnim) box._maAnim.forEach(function (a) { a.cancel(); });
+
+    var to;
+    if (opening) {
+      box.removeAttribute('data-closing');
+      box.open = true;
+      to = box.offsetHeight;
+    } else {
+      box.setAttribute('data-closing', '');
+      var cs = getComputedStyle(box);
+      to = summary.offsetHeight + parseFloat(cs.borderTopWidth) + parseFloat(cs.borderBottomWidth);
+    }
+
+    var size = box.animate([{ height: from + 'px' }, { height: to + 'px' }], FAQ_TIME);
+    var fade = body.animate([
+      { opacity: fadeFrom, transform: opening ? 'translateY(-6px)' : 'none' },
+      { opacity: opening ? 1 : 0, transform: opening ? 'none' : 'translateY(-6px)' }
+    ], FAQ_TIME);
+    box._maAnim = [size, fade];
+    size.onfinish = function () {
+      if (!opening) box.open = false;
+      box.removeAttribute('data-closing');
+      size.cancel();
+      fade.cancel();
+      box._maAnim = null;
+    };
+  }
+
+  document.addEventListener('click', function (e) {
+    var summary = e.target.closest && e.target.closest('.ma-faq > summary');
+    if (!summary || reduced || !summary.parentElement.animate) return;
+    e.preventDefault();
+    toggleFaq(summary.parentElement, summary);
+  });
+
   window.MASite = { init: init };
   if (document.readyState !== 'loading') { watchHandover(); setTimeout(init, 0); }
   else document.addEventListener('DOMContentLoaded', function () { watchHandover(); init(); });

@@ -9,6 +9,11 @@ Allow: /
 # <meta name="robots" content="noindex"> i filerne selv, hvilket
 # kræver, at de må hentes.
 
+# OAI-SearchBot (søgning i ChatGPT) er udtrykkeligt tilladt. Det er en anden
+# robot end GPTBot, som henter træningsdata.
+User-agent: OAI-SearchBot
+Allow: /
+
 # Søge-agenter (Googlebot, OAI-SearchBot, Claude-SearchBot, PerplexityBot)
 # er bevidst ikke blokeret — de er forudsætningen for at blive fundet.
 #

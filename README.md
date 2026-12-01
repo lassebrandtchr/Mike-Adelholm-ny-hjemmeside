@@ -57,5 +57,23 @@ npm run images
 
 ## Skifte til eget domæne
 
-Ret `SITE_ORIGIN` og `BASE_PATH` i `tools/build-meta.py`, kør `npm run build`.
-Canonical, Open Graph og `sitemap.xml` følger med.
+Prøv først uden at gemme noget (brug en kopi af mappen, filerne overskrives):
+
+```sh
+SITE_ORIGIN=https://dit-domaene BASE_PATH=/ python3 tools/build-meta.py
+```
+
+Ved lancering:
+
+1. Ret standardværdierne for `SITE_ORIGIN` og `BASE_PATH` (`/`) i
+   `tools/build-meta.py`, og kør `npm run build`. Canonical, Open Graph (også
+   billedet), JSON-LD, `sitemap.xml` og `robots.txt` følger med.
+2. Sæt domænet op under repoets Pages-indstillinger og i DNS.
+3. Tjek, at `https://domænet/robots.txt` svarer 200 og peger på sitemappet.
+4. Tjek, hvad de gamle github.io-adresser svarer. Er forhåndsvisningen blevet
+   indekseret, skal de viderestille permanent (301). GitHub Pages har ingen
+   egne redirect-regler, så mål det i stedet for at antage det.
+5. Indsend sitemappet i Google Search Console.
+
+`robots.txt` tillader udtrykkeligt `OAI-SearchBot` (søgning i ChatGPT).
+Træningscrawlere er et særskilt valg for ejeren.

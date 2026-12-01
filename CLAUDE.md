@@ -35,7 +35,12 @@ ligger den gamle udgave stadig i `<div id="dc-prerender">`.
 generelt + primærknap · blå = Styrke & performance · grøn = Smerter & genoptræning ·
 bordeaux = EmCare. Styrke- og Smerter-siden farver tokens om i deres `data-page-css`
 (blokken "Univers"), så hele siden skifter univers — ret farverne dér. Forsidens
-vej-kort er fyldt blå/grøn. Hover-løft og lysende kant er tilladt; uendelige
+vej-kort er fyldt blå/grøn.
+**2026-12-01 (efter kundens ønske):** Smerter-siden har næsten forsidens neutrale
+mørke bund; grønt sidder i overskrift, menupunkt, kortkanter og detaljer. Styrke
+har kun en lidt blødere navy. Kortskær og hover-glød er dæmpet i hver sides
+`data-page-css` — ret aldrig det i `components.css`, som forsiden deler. Ændres en
+sides `--ink-950`, skal `page-open.js` følge med. Hover-løft og lysende kant er tilladt; uendelige
 animationer, glans-løkker, kornfilter og parallax er det ikke.
 **Highlight-ordet i hver h1 er samme fede Archivo-versaler som resten af
 overskriften, kun i accentfarven** (`<span style="color:var(--copper-150-text)">`).
@@ -46,6 +51,10 @@ Archivo-tal og en stiplet sti, der tegner sig én gang (data-draw på en <mask>-
 se site.js). Forsidens "Erfaring" er to spor (`.ma-cred`): Klinikken (grøn) og
 Under stangen (blå), hvert med ét fremhævet kort med et rigtigt tal (2018 / 6 år)
 og ikonet som stort vandmærke. Nye tal kræver bekræftede fakta.
+
+**FAQ:** `<details class="ma-faq" data-bronze>` med `.ma-faq__q`, `.ma-faq__icon` og
+`.ma-faq__a`. Udseende i `components.css`, folde-animationen i `site.js` — nye
+FAQ'er får det hele ved at bruge samme markup.
 
 ## Værktøjer i tools/
 `build-meta.py` (head, tokens/bundle.css, sitemap.xml, robots.txt — idempotent) ·

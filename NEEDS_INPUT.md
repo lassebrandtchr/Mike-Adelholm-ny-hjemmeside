@@ -17,10 +17,82 @@ ind i den nævnte fil.
 - **Kvalifikationer:** fysioterapeut 2018, muskuloskeletal fysioterapeut,
   seks år på landsholdet i boksning, styrkeløft og strongman, genoptræning på
   alle niveauer. Vist på forsiden og på Om Mike.
-- **Priser:** takster med og uden lægehenvisning samt tillæg for
+- **Priser (vist, men ikke bekræftede — se ⛔-listen øverst):** takster med og uden lægehenvisning samt tillæg for
   programmering. Står på `forloeb.dc.html#priser` og er markeret op som
   `Offer` i JSON-LD, så de kan læses maskinelt.
 - **EmCare Sundhed:** logo og samarbejde nævnt på forsiden og i sidefoden.
+
+---
+
+## ⛔ Afventer Mike eller EmCare (opdateret 2026-12-01)
+
+**Priser og tilskud — intet beløb på siden er ændret**
+
+- Hvilken ydelse faktureres en **første** konsultation på video som? Takstskiltet
+  pr. 1. oktober 2026 har kun én videoydelse (»Individuel videokonsultation«);
+  siden kalder 321,49 kr. »Første konsultation (video)«, og det svarer til april-
+  satsen for »Første konsultation«. EasyMe viser fem ydelser, og kun
+  »Fysioterapi: Individuel videokonsultation« er mærket som video.
+- Efterfølgende videokonsultationer: samme spørgsmål.
+- Faktiske priser med og uden henvisning. Danske Fysioterapeuter, patientandel
+  gruppe 1 pr. 1/10-2026: første konsultation 325,76 (siden: 321,49),
+  individuel videokonsultation 207,13 (siden: 204,41). Fuldt honorar:
+  536,67 (siden uden henvisning: 529,63) og 341,24 (siden: 336,76). Et fuldt
+  honorar er ikke nødvendigvis den private pris — den skal bekræftes.
+- Hvad dækker programmeringstillægget (165,95 / 273,39 kr.), og hvornår gælder
+  hver pris? Fra hvilken dato gælder prislisten?
+- »danmark« oplyser i 2026: første konsultation 140 kr., individuel
+  (video)konsultation 90 kr. Siden skriver 133 og 88 kr.
+- »danmark« giver ikke tilskud til rasktræning eller primær forebyggelse og
+  stiller samme krav til årsag og behandling som en henvisning. Det skal holdes
+  op mod sætningen på Forløb om, at »danmark« også dækker privatforløb.
+- Regionens tilskud og tilskud fra »danmark« skal forklares hver for sig:
+  hvornår gælder de, og hvornår er ren styrkecoaching en privatydelse?
+- Kan påstanden »udelukkende … lægeligt anerkendt skade« om lægehenvisning stå?
+  (Forløb og Smerter.)
+- Kilder: fysio.dk »Aktuelle takster for fysioterapi« og
+  sygeforsikring.dk/tilskud/fysioterapi (begge hentet 2026-12-01).
+- Når alt er bekræftet, rettes samlet: pristabel, ikrafttrædelsesdato,
+  teksten på forside og ydelsessider og alle `Offer`-beløb i `tools/build-meta.py`.
+- EmCare-sætningen på forsiden (henvisning og tilskud) strammes derefter.
+
+**Kontakt og booking**
+
+- Direkte, verificeret link til videoydelsen i EasyMe, hvis der findes et.
+- Er den indledende samtale gratis eller betalt, hvor længe varer den, og
+  hvordan adskiller den sig fra en klinisk videokonsultation? Skal derefter stå
+  ens på Kontakt og Forløb.
+- EmCares eget website beder besøgende om ikke at sende helbredsoplysninger på
+  mail eller via formularer. Formularens fokusvalg »Færre smerter og
+  genoptræning« kommer med i den mail, kunden sender. Skal det blive?
+
+**Privatliv (skal være færdig før lancering)**
+
+- Dataansvarlig, virksomhedsnavn, CVR, adresse, opbevaringsperiode.
+- Mailflowets og EasyMes faktiske roller (dataansvarlig/databehandler).
+- Godkendt ordlyd. Politikken nævner i dag hverken EasyMe eller, at siden
+  kopierer svarene til udklipsholderen. Den offentlige kladdenote står endnu.
+
+**Om Mike og faglige tekster**
+
+- Forsiden skriver »næsten 10 års klinisk erfaring«, men Mike blev uddannet
+  fysioterapeut i 2018. Hvad er rigtigt?
+- Må fysiske aftaler i Esbjerg nævnes som tilbud (adgang og booking)?
+  Må »online i hele Danmark« skrives?
+- Gennemgang og kilder: Viden har fået spørgsmålene »Kan jeg træne, selv om det
+  gør ondt?« og »Hvad er progressiv overbelastning?« med et direkte svar øverst.
+  Datoen »Senest gennemgået 15. august 2026« er ikke ændret og skal først
+  opdateres, når Mike har læst teksterne.
+- Bekræft den nye sætning på Online coaching (plan, opfølgning, feedback) og på
+  Styrke (planlægning, løfteteknik, justering; styrkecoaching er ikke klinisk
+  fysioterapi).
+- Virksomhedens forhold til Mike og EmCare. JSON-LD bruger indtil videre Mike
+  (`Person`) som udbyder med EmCare som `affiliation`.
+
+**Lancering (ejerens valg)**
+
+- Det endelige domæne.
+- Skal AI-træningscrawlere (GPTBot, ClaudeBot, Google-Extended) frameldes?
 
 ---
 

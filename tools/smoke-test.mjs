@@ -241,7 +241,9 @@ try {
   /* Ingen personoplysninger må ligge i en URL. */
   const hrefs = await page.$$eval('#dc-root a[href]', (els) => els.map((e) => e.getAttribute('href')));
   for (const h of hrefs) {
-    if (/test@eksempel\.dk|Testperson|skulderen|Træne fire/i.test(decodeURIComponent(h || ''))) {
+    if (/test@eksempel\.dk|Testperson|skulderen|Træne fire|stærkere|smerter og genoptræning/i.test(
+      /^mailto:/.test(h || '') ? decodeURIComponent(h) : '') ||
+      /test@eksempel\.dk|Testperson|skulderen|Træne fire/i.test(decodeURIComponent(h || ''))) {
       fail('kontakt', 'personoplysninger lagt i en URL: ' + h.slice(0, 80));
     }
   }

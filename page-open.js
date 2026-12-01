@@ -18,8 +18,8 @@
   /* Undersidernes baggrund (--ink-950) pr. tema. Skal følge "Univers"-blokken
      i hver sides data-page-css. */
   var PAGES = {
-    'styrke-performance.dc.html': { dark: '#060d1d', light: '#f2f6fc' },
-    'smerter-genoptraening.dc.html': { dark: '#05110c', light: '#f1f8f3' }
+    'styrke-performance.dc.html': { dark: '#090e19', light: '#f4f6fa' },
+    'smerter-genoptraening.dc.html': { dark: '#080a09', light: '#f7f8f6' }
   };
 
   function theme() {

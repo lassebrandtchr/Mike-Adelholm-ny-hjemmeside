@@ -16,15 +16,19 @@ from __future__ import annotations
 
 import html
 import json
+import os
 import re
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 
-# Skiftes der til eget domæne, rettes kun denne linje — canonical, Open Graph
-# og sitemap.xml følger med, når scriptet køres igen.
-SITE_ORIGIN = "https://lassebrandtchr.github.io"
-BASE_PATH = "/Mike-Adelholm-ny-hjemmeside/"
+# Skiftes der til eget domæne, rettes kun de to standardværdier herunder
+# (BASE_PATH bliver "/") — canonical, Open Graph, JSON-LD, sitemap.xml og
+# robots.txt følger med, når siden bygges igen. Miljøvariablerne er kun til en
+# prøvekørsel; de gemmes ikke. Se "Skifte til eget domæne" i README.md.
+SITE_ORIGIN = os.environ.get("SITE_ORIGIN", "https://lassebrandtchr.github.io").rstrip("/")
+BASE_PATH = "/" + os.environ.get("BASE_PATH", "/Mike-Adelholm-ny-hjemmeside/").strip("/") + "/"
+BASE_PATH = "/" if BASE_PATH == "//" else BASE_PATH
 BASE_URL = SITE_ORIGIN + BASE_PATH
 
 SITE_NAME = "Mike Adelholm"
@@ -81,7 +85,7 @@ PAGES = {
     "index.html": dict(
         slug="",
         nav="Forside",
-        title="Mike Adelholm — bliv stærkere, bevæg dig friere | Online fysioterapi & coaching",
+        title="Online fysioterapi og coaching | Mike Adelholm",
         desc="Online coaching og fysioterapeutisk vejledning i samme forløb. Byg styrke, "
              "få færre begrænsninger og skab fremdrift, der holder. Book en samtale.",
         priority="1.0",
@@ -89,7 +93,7 @@ PAGES = {
     "online-coaching.dc.html": dict(
         slug="online-coaching.dc.html",
         nav="Online coaching",
-        title="Online coaching — individuel plan og opfølgning | Mike Adelholm",
+        title="Online træningscoaching med individuel plan | Mike Adelholm",
         desc="Online coaching med individuel plan, check-ins, progression og løbende "
              "tilpasning. Fysioterapeutisk vejledning og træning fra samme person.",
         service="Online coaching",
@@ -107,7 +111,7 @@ PAGES = {
     "smerter-genoptraening.dc.html": dict(
         slug="smerter-genoptraening.dc.html",
         nav="Smerter & genoptræning",
-        title="Smerter & genoptræning — tilbage til træning i roligt tempo | Mike Adelholm",
+        title="Online fysioterapi ved smerter og genoptræning | Mike Adelholm",
         desc="Smerter under træning, tilbagevendende gener eller usikkerhed om belastning? "
              "Rolig, fysioterapeutisk vejledning og gradueret træning tilbage mod dit niveau.",
         service="Smerter og genoptræning",
@@ -117,10 +121,9 @@ PAGES = {
     "forloeb.dc.html": dict(
         slug="forloeb.dc.html",
         nav="Sådan foregår et forløb",
-        title="Sådan foregår et forløb — fire trin fra spørgsmål til plan | Mike Adelholm",
-        desc="Sådan kommer du i gang: du svarer på et par spørgsmål, jeg læser dine svar, "
-             "vi tager en samtale, og du får en klar vej frem. Se taksterne med og uden "
-             "lægehenvisning.",
+        title="Priser og forløb for online fysioterapi | Mike Adelholm",
+        desc="Priser for videokonsultation med og uden lægehenvisning, og sådan starter et "
+             "forløb: fra dine svar over en samtale til en plan.",
         # Egenbetaling, som den står synligt på siden.
         offers=[
             ("Første konsultation (video), med lægehenvisning",
@@ -141,17 +144,17 @@ PAGES = {
     "resultater.dc.html": dict(
         slug="resultater.dc.html",
         nav="Resultater",
-        title="Resultater — hvad du kan forvente, og hvad jeg ikke lover | Mike Adelholm",
-        desc="Hvad vi følger i et forløb, og hvorfor der hverken står anmeldelser eller "
-             "før-og-efter-tal på siden, før de er godkendt af dem, det handler om.",
+        title="Sådan følger vi din fremgang | Mike Adelholm",
+        desc="Det følger vi i et forløb: belastning over tid, funktion i hverdagen, oplevet "
+             "begrænsning og gennemførte træninger.",
         priority="0.7",
     ),
     "om-mike.dc.html": dict(
         slug="om-mike.dc.html",
         nav="Om Mike",
         title="Om Mike — muskuloskeletal fysioterapeut og online coach | Mike Adelholm",
-        desc="Muskuloskeletal fysioterapeut siden 2018, elitebokser i seks år, styrkeløfter og "
-             "strongman. Én person hele vejen, faglighed uden fagsprog og ærlighed om, "
+        desc="Muskuloskeletal fysioterapeut, uddannet fysioterapeut i 2018. Seks år på "
+             "landsholdet i boksning, styrkeløft og strongman. Én person hele vejen, faglighed uden fagsprog og ærlighed om, "
              "hvad der kan loves.",
         priority="0.8",
     ),
@@ -167,9 +170,9 @@ PAGES = {
     "kontakt.dc.html": dict(
         slug="kontakt.dc.html",
         nav="Kontakt",
-        title="Book en samtale | Mike Adelholm",
-        desc="Svar på et par spørgsmål om, hvad du gerne vil have hjælp til. Så vender jeg "
-             "tilbage, og vi finder ud af, om et forløb er det rigtige næste skridt for dig.",
+        title="Book en samtale om fysioterapi og træning | Mike Adelholm",
+        desc="Svar i tre korte trin om, hvad du vil have hjælp til. Kopiér dine svar, og "
+             "send dem til Mike fra din egen mail.",
         priority="0.9",
     ),
     "privatliv.dc.html": dict(
@@ -212,18 +215,10 @@ def page_url(slug: str) -> str:
 
 def jsonld(page: str, meta: dict) -> list[dict]:
     """Kun påstande, der også står synligt på siden, markeres op."""
-    provider = {
-        "@type": "ProfessionalService",
-        "@id": BASE_URL + "#virksomhed",
-        "name": SITE_NAME,
-        "url": BASE_URL,
-        "image": BASE_URL + OG_IMAGE,
-        "logo": BASE_URL + "assets/logo-badge.webp",
-        "description": "Online coaching og fysioterapeutisk vejledning i samme forløb.",
-        "founder": {"@id": BASE_URL + "#mike"},
-        "email": CONTACT_EMAIL,
-        "availableLanguage": "da",
-    }
+    # Udbyderen er Mike selv (Person). Virksomhedens juridiske form og navn er
+    # ikke bekræftet, så der opfindes ingen virksomhedsentitet. EmCare står som
+    # samarbejdspartner (affiliation). Se NEEDS_INPUT.md.
+    provider_ref = {"@id": BASE_URL + "#mike"}
     emcare = {
         "@type": "Organization",
         "@id": BASE_URL + "#emcare",
@@ -237,9 +232,10 @@ def jsonld(page: str, meta: dict) -> list[dict]:
         "url": BASE_URL + "om-mike.dc.html",
         "image": BASE_URL + "assets/mike-brand-portrait.webp",
         "jobTitle": "Muskuloskeletal fysioterapeut og online coach",
-        "worksFor": {"@id": BASE_URL + "#virksomhed"},
+        "description": "Online coaching og fysioterapeutisk vejledning i samme forløb.",
         "affiliation": {"@id": BASE_URL + "#emcare"},
         "email": CONTACT_EMAIL,
+        "knowsLanguage": "da",
         "knowsAbout": [
             "Muskuloskeletal fysioterapi",
             "Genoptræning",
@@ -261,9 +257,8 @@ def jsonld(page: str, meta: dict) -> list[dict]:
                     "url": BASE_URL,
                     "name": SITE_NAME,
                     "inLanguage": "da-DK",
-                    "publisher": {"@id": BASE_URL + "#virksomhed"},
+                    "publisher": provider_ref,
                 },
-                provider,
                 person,
                 emcare,
             ],
@@ -287,16 +282,13 @@ def jsonld(page: str, meta: dict) -> list[dict]:
                 "serviceType": meta["service"],
                 "description": meta["desc"],
                 "url": page_url(meta["slug"]),
-                "provider": {"@id": BASE_URL + "#virksomhed"},
+                "provider": provider_ref,
                 "availableChannel": {
                     "@type": "ServiceChannel",
                     "serviceUrl": page_url("kontakt.dc.html"),
                     "availableLanguage": "da",
                 },
             })
-        if page == "om-mike.dc.html":
-            graph.append(person)
-            graph.append(emcare)
         if meta.get("offers"):
             graph.append({
                 "@type": "Service",
@@ -304,7 +296,7 @@ def jsonld(page: str, meta: dict) -> list[dict]:
                 "name": "Videokonsultation hos muskuloskeletal fysioterapeut",
                 "serviceType": "Fysioterapi (video)",
                 "url": page_url(meta["slug"]) + "#priser",
-                "provider": {"@id": BASE_URL + "#virksomhed"},
+                "provider": provider_ref,
                 "areaServed": {"@type": "Country", "name": "Danmark"},
                 "offers": [
                     {
@@ -330,11 +322,11 @@ def jsonld(page: str, meta: dict) -> list[dict]:
                 "url": page_url(meta["slug"]),
                 "inLanguage": "da-DK",
                 "author": {"@id": BASE_URL + "#mike"},
-                "publisher": {"@id": BASE_URL + "#virksomhed"},
+                "publisher": provider_ref,
                 "dateModified": meta["reviewed"],
                 "isAccessibleForFree": True,
             })
-            graph.append(person)
+        graph += [person, emcare]
         blocks.append({"@context": "https://schema.org", "@graph": graph})
     return blocks
 
@@ -546,6 +538,11 @@ def build_robots() -> None:
         "# <meta name=\"robots\" content=\"noindex\"> i filerne selv, hvilket\n"
         "# kræver, at de må hentes.\n"
         "\n"
+        "# OAI-SearchBot (søgning i ChatGPT) er udtrykkeligt tilladt. Det er en anden\n"
+        "# robot end GPTBot, som henter træningsdata.\n"
+        "User-agent: OAI-SearchBot\n"
+        "Allow: /\n"
+        "\n"
         "# Søge-agenter (Googlebot, OAI-SearchBot, Claude-SearchBot, PerplexityBot)\n"
         "# er bevidst ikke blokeret — de er forudsætningen for at blive fundet.\n"
         "#\n"
@@ -575,6 +572,9 @@ def main() -> None:
     build_sitemap()
     build_robots()
     print("skrev sitemap.xml og robots.txt")
+    if BASE_PATH != "/":
+        print("bemærk: robots.txt ligger under", BASE_PATH, "og læses først, når siden",
+              "ligger på et værtsnavns rod")
 
 
 if __name__ == "__main__":
