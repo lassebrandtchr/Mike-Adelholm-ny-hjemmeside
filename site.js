@@ -192,41 +192,6 @@
   });
 
 
-  /* ── Forhåndsvisning af navigationsvarianter (midlertidig) ───────────
-     ?nav=a|b|c gemmes for fanen, og en lille vælger nederst til venstre
-     skifter mellem dem. Uden parameteren vises intet, og SiteNav bruger A.
-     Fjernes sammen med de fravalgte varianter. */
-  (function navPreview() {
-    var key = 'ma-nav';
-    try {
-      var m = /[?&]nav=([abc])\b/.exec(location.search);
-      if (m) sessionStorage.setItem(key, m[1]);
-      var cur = sessionStorage.getItem(key);
-      if (!cur) return;
-    } catch (err) { return; }
-    function build() {
-      if (document.querySelector('.ma-nav-switch')) return;
-      var box = document.createElement('div');
-      box.className = 'ma-nav-switch';
-      box.setAttribute('role', 'group');
-      box.setAttribute('aria-label', 'Vælg navigationsvariant (forhåndsvisning)');
-      box.innerHTML = '<span>NAV</span>';
-      ['a', 'b', 'c'].forEach(function (v) {
-        var b = document.createElement('button');
-        b.type = 'button';
-        b.textContent = v.toUpperCase();
-        b.setAttribute('aria-pressed', v === cur ? 'true' : 'false');
-        b.addEventListener('click', function () {
-          try { sessionStorage.setItem(key, v); } catch (err) { /* */ }
-          location.reload();
-        });
-        box.appendChild(b);
-      });
-      document.body.appendChild(box);
-    }
-    if (document.body) build(); else document.addEventListener('DOMContentLoaded', build);
-  })();
-
   window.MASite = { init: init };
   if (document.readyState !== 'loading') { watchHandover(); setTimeout(init, 0); }
   else document.addEventListener('DOMContentLoaded', function () { watchHandover(); init(); });

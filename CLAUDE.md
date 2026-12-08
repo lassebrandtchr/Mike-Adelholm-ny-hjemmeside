@@ -42,6 +42,16 @@ har kun en lidt blødere navy. Kortskær og hover-glød er dæmpet i hver sides
 `data-page-css` — ret aldrig det i `components.css`, som forsiden deler. Ændres en
 sides `--ink-950`, skal `page-open.js` følge med. Hover-løft og lysende kant er tilladt; uendelige
 animationer, glans-løkker, kornfilter og parallax er det ikke.
+**Premium-bevægelse (2026-12-08, "Bevægelse"-blokken i `components.css`):** kun
+engangsbevægelser. Highlight-ordet i sidens første h1 fyldes med accentfarven
+(background-clip; ingen inline-block — det ændrer ombrydningen, og h1 er LCP og
+må ikke skjules). Eyebrow-stregen trækkes ud, fotobånd (`section[aria-hidden]`
+med billede) tørres frem én gang via site.js, pilen på `.ma-book` skubbes 3 px,
+mobilmenuen kommer i trin. `html.ma-js` (theme-init.js) gater alt, der starter
+skjult. Navigationen er "A · Dok" (valgt af Lasse 2026-12-08): frostet efter
+40 px, glider væk ved scroll ned, tilbage ved scroll op (`translate`, ikke
+`transform`). Fravalgt: lys der følger musen i kort, scroll-progress, tælle-op
+på tal, maske på alle sektionsoverskrifter.
 **Highlight-ordet i hver h1 er samme fede Archivo-versaler som resten af
 overskriften, kun i accentfarven** (`<span style="color:var(--copper-150-text)">`).
 Låst: EB Garamond (2026-08-25) og Cormorant Garamond kursiv (2026-11-19) er begge

@@ -904,18 +904,12 @@ html.ma-js #dc-root main > section:first-of-type [data-reveal] > span[aria-hidde
   span[style*="font-size:22px"][style*="letter-spacing:.28em"]{font-size:15px!important;letter-spacing:.2em!important;}
 }
 
-/* ═══ Navigationen: tre varianter til forhåndsvisning ═══
-   SiteNav sætter data-nav="a|b|c" på <header> og data-scrolled /
-   data-hidden ud fra scroll. !important, fordi dokken har sine mål i
-   style-attributten.
-   A  Dok      — den nuværende pille, strammes ind ved scroll og glider væk
-                 ved scroll ned, tilbage ved scroll op.
-   B  Kompakt  — ved scroll foldes menupunkterne sammen til logo, Menu og
-                 Book; Menu åbner det fulde menuark.
-   C  Bjælke   — fuld bredde, gennemsigtig øverst, mørk og frostet efter
-                 scroll, en glidende accentstreg under det aktive punkt. */
-/* translate (ikke transform): dokkens indgangsanimation holder transform
-   fast med fill-mode both. */
+/* ═══ Navigationsdokken ved scroll (valgt 2026-12-08: "A · Dok") ═══
+   SiteNav sætter data-nav="a" på <header> og data-scrolled / data-hidden ud
+   fra scroll. Dokken bliver frostet efter 40 px, glider væk ved scroll ned
+   og kommer tilbage ved scroll op (aldrig øverst, aldrig med åben menu,
+   aldrig når fokus er i den). translate, ikke transform: dokkens
+   indgangsanimation holder transform fast med fill-mode both. */
 header[data-nav]{transition:translate .34s cubic-bezier(.2,.8,.2,1);}
 header[data-nav="a"][data-hidden]{translate:0 calc(-100% - 20px);}
 header[data-nav="a"][data-scrolled] > div{
@@ -924,68 +918,7 @@ header[data-nav="a"][data-scrolled] > div{
   backdrop-filter:blur(14px) saturate(1.2);
 }
 
-/* B: menupunkterne folder sammen. */
-header[data-nav] [data-nav-menu]{display:none!important;}
-header[data-nav="b"] nav[aria-label="Hovednavigation"],
-header[data-nav="b"] [data-nav-divider]{
-  flex-shrink:0;
-  overflow:hidden;
-  max-width:760px;
-  transition:max-width .42s cubic-bezier(.2,.8,.2,1),opacity .28s ease-out,margin .42s cubic-bezier(.2,.8,.2,1);
-}
-/* Sammenfoldet: punkterne er væk (også for tastaturet), og Menu åbner
-   det fulde ark. */
-header[data-nav="b"][data-scrolled] nav[aria-label="Hovednavigation"],
-header[data-nav="b"][data-scrolled] [data-nav-divider]{max-width:0;opacity:0;margin:0 -5px;visibility:hidden;transition:max-width .42s cubic-bezier(.2,.8,.2,1),opacity .2s ease-out,margin .42s cubic-bezier(.2,.8,.2,1),visibility 0s linear .42s;}
-header[data-nav="b"][data-scrolled] [data-nav-menu]{display:inline-flex!important;}
-header[data-nav="b"][data-scrolled] a[aria-label="Mike Adelholm — forside"] > span{display:none!important;}
-
-/* C: bjælke i fuld bredde. */
-header[data-nav="c"]{top:0!important;padding:0!important;}
-header[data-nav="c"] > div{
-  width:100%;
-  max-width:none!important;
-  border-radius:0!important;
-  border:0!important;
-  border-bottom:1px solid transparent!important;
-  background:transparent!important;
-  box-shadow:none!important;
-  padding:16px max(clamp(20px,4vw,32px),calc((100% - 1180px)/2 + clamp(20px,4vw,32px)))!important;
-  transition:padding .34s cubic-bezier(.2,.8,.2,1),background-color .34s,border-color .34s,box-shadow .34s!important;
-}
-header[data-nav="c"] nav[aria-label="Hovednavigation"]{margin-left:auto;}
-header[data-nav="c"][data-scrolled] > div,
-html[data-theme="light"] header[data-nav="c"] > div{
-  background:rgba(10,8,6,.8)!important;
-}
-html[data-theme="light"] header[data-nav="c"] > div{background:rgba(12,10,8,.95)!important;}
-header[data-nav="c"][data-scrolled] > div,
-html[data-theme="light"] header[data-nav="c"] > div{
-  -webkit-backdrop-filter:blur(16px) saturate(1.2);
-  backdrop-filter:blur(16px) saturate(1.2);
-  border-bottom-color:rgba(var(--accent-rgb),.22)!important;
-  box-shadow:0 18px 40px -30px rgba(0,0,0,.9)!important;
-}
-header[data-nav="c"][data-scrolled] > div{padding-top:10px!important;padding-bottom:10px!important;}
-header[data-nav="c"] [data-nav-pill]{
-  top:auto!important;
-  bottom:-3px!important;
-  height:2px!important;
-  transform:none!important;
-  border:0!important;
-  border-radius:2px!important;
-  box-shadow:none!important;
-  background:var(--nav-line,#cf8a4f)!important;
-}
-header[data-nav="c"] [data-nav-divider]{display:none!important;}
-
 @media (prefers-reduced-motion:reduce){
   header[data-nav="a"][data-hidden]{translate:none;}
   [data-ma-wipe]{clip-path:none;transition:none;}
 }
-
-/* Forhåndsvisningens vælger (fjernes, når varianten er valgt). */
-.ma-nav-switch{position:fixed;left:14px;bottom:14px;z-index:940;display:flex;gap:4px;padding:5px;border-radius:999px;background:rgba(10,8,6,.88);border:1px solid rgba(224,168,124,.3);font:700 11px/1 'Archivo',system-ui,sans-serif;letter-spacing:.08em;color:#bcae99;}
-.ma-nav-switch span{padding:8px 6px 8px 10px;}
-.ma-nav-switch button{min-width:34px;min-height:34px;border-radius:999px;border:1px solid transparent;background:transparent;color:inherit;font:inherit;cursor:pointer;}
-.ma-nav-switch button[aria-pressed="true"]{background:linear-gradient(135deg,#f5c693,#c98049 55%,#a5612f);color:#1c1107;}
