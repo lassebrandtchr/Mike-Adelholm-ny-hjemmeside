@@ -6,34 +6,59 @@
    fil frem for inline, fordi CSP'ens script-src ikke tillader
    'unsafe-inline'.
 
-   Standardtema er mørkt — sidens hidtidige udseende. Kun et tidligere
-   valg i denne browser (localStorage) slår om til lyst. window.MATheme
-   bruges af temaknappen i SiteNav.dc.html. */
+   Temaet følger enhedens indstilling (prefers-color-scheme), også hvis
+   den skifter, mens siden er åben (fx automatisk mørkt om aftenen).
+   Trykker man på temaknappen i SiteNav.dc.html, gemmes valget i
+   localStorage og vinder derefter over enheden i denne browser.
+   Uden matchMedia (meget gamle browsere) er standarden mørkt. */
 (function () {
   /* Fortæller CSS, at scripts kører — bevægelse, der starter skjult, gælder
      kun da. Uden JavaScript står alt synligt. */
   document.documentElement.classList.add('ma-js');
-  try {
-    var stored = localStorage.getItem('ma-theme');
-    var theme = (stored === 'light' || stored === 'dark') ? stored : 'dark';
-    document.documentElement.setAttribute('data-theme', theme);
+  var root = document.documentElement;
+  var mq = null;
+  try { mq = window.matchMedia('(prefers-color-scheme: light)'); } catch (err) { /* ingen matchMedia */ }
 
-    window.MATheme = {
-      get: function () {
-        return document.documentElement.getAttribute('data-theme') || 'dark';
-      },
-      set: function (next) {
-        document.documentElement.setAttribute('data-theme', next);
-        try { localStorage.setItem('ma-theme', next); } catch (err) { /* privat browsing m.m. */ }
-        var meta = document.querySelector('meta[name="theme-color"]');
-        if (meta) meta.setAttribute('content', next === 'light' ? '#faf6ee' : '#080706');
-        window.dispatchEvent(new CustomEvent('ma-theme-change', { detail: next }));
-      },
-      toggle: function () {
-        window.MATheme.set(window.MATheme.get() === 'light' ? 'dark' : 'light');
-      }
-    };
-  } catch (err) {
-    document.documentElement.setAttribute('data-theme', 'dark');
+  function stored() {
+    try {
+      var v = localStorage.getItem('ma-theme');
+      return (v === 'light' || v === 'dark') ? v : null;
+    } catch (err) { return null; /* privat browsing m.m. */ }
   }
+  function system() {
+    return mq && mq.matches ? 'light' : 'dark';
+  }
+  function apply(next) {
+    root.setAttribute('data-theme', next);
+    var meta = document.querySelector('meta[name="theme-color"]');
+    if (meta) meta.setAttribute('content', next === 'light' ? '#faf6ee' : '#080706');
+  }
+
+  apply(stored() || system());
+
+  /* Enheden skifter tema: følg med, så længe der ikke er trykket på knappen. */
+  if (mq) {
+    var onSystem = function () {
+      if (stored()) return;
+      var next = system();
+      apply(next);
+      window.dispatchEvent(new CustomEvent('ma-theme-change', { detail: next }));
+    };
+    if (mq.addEventListener) mq.addEventListener('change', onSystem);
+    else if (mq.addListener) mq.addListener(onSystem);
+  }
+
+  window.MATheme = {
+    get: function () {
+      return root.getAttribute('data-theme') || 'dark';
+    },
+    set: function (next) {
+      apply(next);
+      try { localStorage.setItem('ma-theme', next); } catch (err) { /* privat browsing m.m. */ }
+      window.dispatchEvent(new CustomEvent('ma-theme-change', { detail: next }));
+    },
+    toggle: function () {
+      window.MATheme.set(window.MATheme.get() === 'light' ? 'dark' : 'light');
+    }
+  };
 })();

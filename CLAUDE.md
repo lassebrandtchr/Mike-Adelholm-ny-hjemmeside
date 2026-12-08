@@ -52,6 +52,9 @@ skjult. Navigationen er "A · Dok" (valgt af Lasse 2026-12-08): frostet efter
 40 px, glider væk ved scroll ned, tilbage ved scroll op (`translate`, ikke
 `transform`). Fravalgt: lys der følger musen i kort, scroll-progress, tælle-op
 på tal, maske på alle sektionsoverskrifter.
+**Tema (2026-12-08, Lasse):** følger enhedens lys/mørk-indstilling, også ved skift
+mens siden er åben. Temaknappen gemmer et valg i localStorage, der derefter vinder
+(`theme-init.js`).
 **Highlight-ordet i hver h1 er samme fede Archivo-versaler som resten af
 overskriften, kun i accentfarven** (`<span style="color:var(--copper-150-text)">`).
 Låst: EB Garamond (2026-08-25) og Cormorant Garamond kursiv (2026-11-19) er begge
