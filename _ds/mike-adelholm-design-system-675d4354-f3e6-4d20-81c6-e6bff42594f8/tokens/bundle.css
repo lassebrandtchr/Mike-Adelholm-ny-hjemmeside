@@ -834,3 +834,146 @@ footer .ma-book--rolig:hover{color:#f3ead9;background:rgba(255,255,255,.08);bord
 @media (prefers-reduced-motion:reduce){
   .ma-faq__icon{transition:none;}
 }
+
+/* ═══ Bevægelse, premium-passet (2026-12-08) ═══
+   Kun engangsbevægelser, ingen løkker. Alt er slået fra med reduceret
+   bevægelse, og uden JavaScript står alt stille og synligt (ma-js sættes af
+   theme-init.js, så reglerne kun gælder, når scripts kører). */
+
+/* ── Hero: highlight-ordet tegnes ind fra en maske ──────────────────────
+   Selve overskriften er sidens LCP og males med det samme. Kun det farvede
+   ord i accentfarven glider op bag en maske, når React har overtaget. I
+   den pre-renderede kopi holdes ordet skjult (med JS), så det ikke ses to
+   gange; site.js viser det alligevel, hvis React aldrig kommer
+   (html.ma-pre-show). */
+@keyframes maWordIn{
+  from{clip-path:inset(0 0 100% 0);transform:translateY(.38em);opacity:0}
+  to{clip-path:inset(-.2em -.2em -.3em -.2em);transform:none;opacity:1}
+}
+@keyframes maLineDraw{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+html.ma-js:not(.ma-pre-show) #dc-prerender main > section:first-of-type h1 span[style*="150-text"]{visibility:hidden}
+html.ma-js #dc-root main > section:first-of-type h1 span[style*="150-text"]{
+  display:inline-block;
+  animation:maWordIn .78s cubic-bezier(.22,1,.36,1) .18s both;
+}
+/* Eyebrow-stregen foran sidens første etiket trækkes ud fra venstre. */
+html.ma-js #dc-root main > section:first-of-type [data-reveal] > span[aria-hidden="true"]:first-child{
+  transform-origin:left center;
+  animation:maLineDraw .5s cubic-bezier(.22,1,.36,1) .05s both;
+}
+
+/* ── Fotobånd: tørres frem én gang, når de kommer ind i billedet ─────────
+   site.js sætter data-ma-wipe på båndets ramme og data-ma-in, når det er
+   synligt. Ingen skalering og ingen parallax. */
+[data-ma-wipe]{clip-path:inset(0 0 100% 0);transition:clip-path .9s cubic-bezier(.22,1,.36,1);}
+[data-ma-wipe][data-ma-in]{clip-path:inset(0 0 0 0);}
+
+/* ── Knapper: pilen skubbes 3 px i retningen, den peger ────────────────── */
+.ma-book > span[aria-hidden="true"]:last-child{transition:transform .18s cubic-bezier(.2,.8,.2,1);}
+.ma-book:hover > span[aria-hidden="true"]:last-child,
+.ma-book:focus-visible > span[aria-hidden="true"]:last-child{transform:translateX(3px);}
+.ma-book--direkte:hover > span[aria-hidden="true"]:last-child,
+.ma-book--direkte:focus-visible > span[aria-hidden="true"]:last-child{transform:translate(2px,-2px);}
+
+/* ── Mobilmenuen: punkterne falder på plads ét ad gangen ───────────────── */
+@keyframes maMenuItem{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+#ma-mobil-menu nav > a,
+#ma-mobil-menu nav ~ div > a{animation:maMenuItem .32s cubic-bezier(.22,1,.36,1) both;}
+#ma-mobil-menu nav > a:nth-child(1){animation-delay:.04s}
+#ma-mobil-menu nav > a:nth-child(2){animation-delay:.075s}
+#ma-mobil-menu nav > a:nth-child(3){animation-delay:.11s}
+#ma-mobil-menu nav > a:nth-child(4){animation-delay:.145s}
+#ma-mobil-menu nav > a:nth-child(5){animation-delay:.18s}
+#ma-mobil-menu nav > a:nth-child(6){animation-delay:.215s}
+#ma-mobil-menu nav > a:nth-child(7){animation-delay:.25s}
+#ma-mobil-menu nav > a:nth-child(8){animation-delay:.285s}
+#ma-mobil-menu nav ~ div > a{animation-delay:.33s}
+
+/* ── Store universets-etiketter (22 px, bred spærring) på små skærme ─────
+   På Styrke og Smerter brød etiketten over to linjer på en telefon. */
+@media (max-width:479px){
+  span[style*="font-size: 22px"][style*="letter-spacing: 0.28em"],
+  span[style*="font-size:22px"][style*="letter-spacing:.28em"]{font-size:15px!important;letter-spacing:.2em!important;}
+}
+
+/* ═══ Navigationen: tre varianter til forhåndsvisning ═══
+   SiteNav sætter data-nav="a|b|c" på <header> og data-scrolled /
+   data-hidden ud fra scroll. !important, fordi dokken har sine mål i
+   style-attributten.
+   A  Dok      — den nuværende pille, strammes ind ved scroll og glider væk
+                 ved scroll ned, tilbage ved scroll op.
+   B  Kompakt  — ved scroll foldes menupunkterne sammen til logo, Menu og
+                 Book; hover over dokken folder dem ud igen.
+   C  Bjælke   — fuld bredde, gennemsigtig øverst, mørk og frostet efter
+                 scroll, en glidende accentstreg under det aktive punkt. */
+header[data-nav]{transition:transform .34s cubic-bezier(.2,.8,.2,1),top .3s cubic-bezier(.2,.8,.2,1);}
+header[data-nav="a"][data-hidden]{transform:translateY(calc(-100% - 20px));}
+header[data-nav="a"][data-scrolled] > div{
+  background:linear-gradient(180deg,rgba(21,16,9,.86),rgba(10,8,6,.9))!important;
+  -webkit-backdrop-filter:blur(14px) saturate(1.2);
+  backdrop-filter:blur(14px) saturate(1.2);
+}
+
+/* B: menupunkterne folder sammen. */
+header[data-nav] [data-nav-menu]{display:none!important;}
+header[data-nav="b"] nav[aria-label="Hovednavigation"],
+header[data-nav="b"] [data-nav-divider]{
+  flex-shrink:0;
+  overflow:hidden;
+  max-width:760px;
+  transition:max-width .42s cubic-bezier(.2,.8,.2,1),opacity .28s ease-out,margin .42s cubic-bezier(.2,.8,.2,1);
+}
+header[data-nav="b"][data-scrolled] > div:not(:hover):not(:focus-within) nav[aria-label="Hovednavigation"],
+header[data-nav="b"][data-scrolled] > div:not(:hover):not(:focus-within) [data-nav-divider]{max-width:0;opacity:0;margin:0 -5px;}
+header[data-nav="b"][data-scrolled] > div:not(:hover):not(:focus-within) [data-nav-menu]{display:inline-flex!important;}
+header[data-nav="b"][data-scrolled] > div:not(:hover):not(:focus-within) a[aria-label="Mike Adelholm — forside"] > span{display:none!important;}
+
+/* C: bjælke i fuld bredde. */
+header[data-nav="c"]{top:0!important;padding:0!important;}
+header[data-nav="c"] > div{
+  width:100%;
+  max-width:none!important;
+  border-radius:0!important;
+  border:0!important;
+  border-bottom:1px solid transparent!important;
+  background:transparent!important;
+  box-shadow:none!important;
+  padding:16px max(clamp(20px,4vw,32px),calc((100% - 1180px)/2 + clamp(20px,4vw,32px)))!important;
+  transition:padding .34s cubic-bezier(.2,.8,.2,1),background-color .34s,border-color .34s,box-shadow .34s!important;
+}
+header[data-nav="c"] nav[aria-label="Hovednavigation"]{margin-left:auto;}
+header[data-nav="c"][data-scrolled] > div,
+html[data-theme="light"] header[data-nav="c"] > div{
+  background:rgba(10,8,6,.8)!important;
+}
+html[data-theme="light"] header[data-nav="c"] > div{background:rgba(12,10,8,.95)!important;}
+header[data-nav="c"][data-scrolled] > div,
+html[data-theme="light"] header[data-nav="c"] > div{
+  -webkit-backdrop-filter:blur(16px) saturate(1.2);
+  backdrop-filter:blur(16px) saturate(1.2);
+  border-bottom-color:rgba(var(--accent-rgb),.22)!important;
+  box-shadow:0 18px 40px -30px rgba(0,0,0,.9)!important;
+}
+header[data-nav="c"][data-scrolled] > div{padding-top:10px!important;padding-bottom:10px!important;}
+header[data-nav="c"] [data-nav-pill]{
+  top:auto!important;
+  bottom:-3px!important;
+  height:2px!important;
+  transform:none!important;
+  border:0!important;
+  border-radius:2px!important;
+  box-shadow:none!important;
+  background:var(--nav-line,#cf8a4f)!important;
+}
+header[data-nav="c"] [data-nav-divider]{display:none!important;}
+
+@media (prefers-reduced-motion:reduce){
+  header[data-nav="a"][data-hidden]{transform:none;}
+  [data-ma-wipe]{clip-path:none;transition:none;}
+}
+
+/* Forhåndsvisningens vælger (fjernes, når varianten er valgt). */
+.ma-nav-switch{position:fixed;left:14px;bottom:14px;z-index:940;display:flex;gap:4px;padding:5px;border-radius:999px;background:rgba(10,8,6,.88);border:1px solid rgba(224,168,124,.3);font:700 11px/1 'Archivo',system-ui,sans-serif;letter-spacing:.08em;color:#bcae99;}
+.ma-nav-switch span{padding:8px 6px 8px 10px;}
+.ma-nav-switch button{min-width:34px;min-height:34px;border-radius:999px;border:1px solid transparent;background:transparent;color:inherit;font:inherit;cursor:pointer;}
+.ma-nav-switch button[aria-pressed="true"]{background:linear-gradient(135deg,#f5c693,#c98049 55%,#a5612f);color:#1c1107;}

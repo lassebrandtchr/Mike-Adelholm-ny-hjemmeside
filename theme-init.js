@@ -10,6 +10,9 @@
    valg i denne browser (localStorage) slår om til lyst. window.MATheme
    bruges af temaknappen i SiteNav.dc.html. */
 (function () {
+  /* Fortæller CSS, at scripts kører — bevægelse, der starter skjult, gælder
+     kun da. Uden JavaScript står alt synligt. */
+  document.documentElement.classList.add('ma-js');
   try {
     var stored = localStorage.getItem('ma-theme');
     var theme = (stored === 'light' || stored === 'dark') ? stored : 'dark';

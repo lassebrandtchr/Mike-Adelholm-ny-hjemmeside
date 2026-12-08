@@ -1,5 +1,5 @@
 /* Mike Adelholm — delt sideadfærd: reveal-on-scroll, kurvetegning, søjlevækst,
-   let parallax på foto/baggrund. Alt er progressiv forbedring: uden JS vises
+   fotobånd, der tørres frem én gang. Alt er progressiv forbedring: uden JS vises
    indholdet som normalt. prefers-reduced-motion slår al bevægelse fra.
 
    Filen rydder også den pre-renderede reservekopi op — se bunden. */
@@ -35,6 +35,10 @@
         el.setAttribute('data-ma-done', '');
       }
     });
+    if (kind === 'wipe') {
+      el.setAttribute('data-ma-in', '');
+      return;
+    }
     if (kind === 'draw') {
       el.style.strokeDashoffset = '0';
     } else if (kind === 'grow') {
@@ -97,26 +101,15 @@
       io.observe(el);
     });
 
-    var par = Array.prototype.slice.call(document.querySelectorAll('[data-parallax]'))
-      .filter(function (el) { return !skip(el); });
-    if (par.length && !reduced && !window.__maParallax) {
-      window.__maParallax = true;
-      var tick = false;
-      var run = function () {
-        tick = false;
-        var y = window.scrollY || 0;
-        par.forEach(function (el) {
-          var f = parseFloat(el.getAttribute('data-parallax')) || 0.05;
-          el.style.transform = 'translate3d(0,' + (-y * f).toFixed(2) + 'px,0)';
-        });
-      };
-      window.addEventListener('scroll', function () {
-        if (tick) return;
-        tick = true;
-        requestAnimationFrame(run);
-      }, { passive: true });
-      run();
-    }
+    /* Fotobånd (sektioner med aria-hidden og et billede) tørres frem én
+       gang. Kun i Reacts træ — reservekopien står stille. */
+    document.querySelectorAll('section[aria-hidden="true"] > div').forEach(function (el) {
+      if (skip(el) || !el.querySelector('img') || el.hasAttribute('data-ma-wipe')) return;
+      if (reduced || !io) return;
+      el.setAttribute('data-ma-wipe', '');
+      el.setAttribute('data-ma-kind', 'wipe');
+      io.observe(el);
+    });
   }
 
   /* ── Overdragelse fra pre-render til React ──────────────────────────────
@@ -140,7 +133,11 @@
       if (dropPrerender()) mo.disconnect();
     });
     mo.observe(document.body, { childList: true, subtree: true });
-    /* Kommer React aldrig, bliver reservekopien stående — den er brugbar. */
+    /* Kommer React aldrig, bliver reservekopien stående — den er brugbar.
+       Så skal hero-ordet, som CSS holder skjult til animationen, også vises. */
+    setTimeout(function () {
+      if (document.getElementById('dc-prerender')) document.documentElement.classList.add('ma-pre-show');
+    }, 2500);
   }
 
   /* ── FAQ: blød fold ud og ind ─────────────────────────────────────────
@@ -189,6 +186,42 @@
     e.preventDefault();
     toggleFaq(summary.parentElement, summary);
   });
+
+
+  /* ── Forhåndsvisning af navigationsvarianter (midlertidig) ───────────
+     ?nav=a|b|c gemmes for fanen, og en lille vælger nederst til venstre
+     skifter mellem dem. Uden parameteren vises intet, og SiteNav bruger A.
+     Fjernes sammen med de fravalgte varianter. */
+  (function navPreview() {
+    var key = 'ma-nav';
+    try {
+      var m = /[?&]nav=([abc])\b/.exec(location.search);
+      if (m) sessionStorage.setItem(key, m[1]);
+      var cur = sessionStorage.getItem(key);
+      if (!cur) return;
+    } catch (err) { return; }
+    function build() {
+      if (document.querySelector('.ma-nav-switch')) return;
+      var box = document.createElement('div');
+      box.className = 'ma-nav-switch';
+      box.setAttribute('role', 'group');
+      box.setAttribute('aria-label', 'Vælg navigationsvariant (forhåndsvisning)');
+      box.innerHTML = '<span>NAV</span>';
+      ['a', 'b', 'c'].forEach(function (v) {
+        var b = document.createElement('button');
+        b.type = 'button';
+        b.textContent = v.toUpperCase();
+        b.setAttribute('aria-pressed', v === cur ? 'true' : 'false');
+        b.addEventListener('click', function () {
+          try { sessionStorage.setItem(key, v); } catch (err) { /* */ }
+          location.reload();
+        });
+        box.appendChild(b);
+      });
+      document.body.appendChild(box);
+    }
+    if (document.body) build(); else document.addEventListener('DOMContentLoaded', build);
+  })();
 
   window.MASite = { init: init };
   if (document.readyState !== 'loading') { watchHandover(); setTimeout(init, 0); }
