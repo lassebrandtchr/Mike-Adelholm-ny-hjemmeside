@@ -323,15 +323,23 @@ footer .ma-book--rolig:hover{color:#f3ead9;background:rgba(255,255,255,.08);bord
    den pre-renderede kopi holdes ordet skjult (med JS), så det ikke ses to
    gange; site.js viser det alligevel, hvis React aldrig kommer
    (html.ma-pre-show). */
+/* Ordet "fyldes" med accentfarven fra venstre mod højre. Det er en
+   baggrund klippet til teksten, så ordet kan bryde over flere linjer
+   præcis som før — ingen inline-block, ingen ændret ombrydning. */
 @keyframes maWordIn{
-  from{clip-path:inset(0 0 100% 0);transform:translateY(.38em);opacity:0}
-  to{clip-path:inset(-.2em -.2em -.3em -.2em);transform:none;opacity:1}
+  from{background-position:100% 0;opacity:.001}
+  12%{opacity:1}
+  to{background-position:0 0;opacity:1}
 }
 @keyframes maLineDraw{from{transform:scaleX(0)}to{transform:scaleX(1)}}
 html.ma-js:not(.ma-pre-show) #dc-prerender main > section:first-of-type h1 span[style*="150-text"]{visibility:hidden}
 html.ma-js #dc-root main > section:first-of-type h1 span[style*="150-text"]{
-  display:inline-block;
-  animation:maWordIn .78s cubic-bezier(.22,1,.36,1) .18s both;
+  background-image:linear-gradient(90deg,currentColor 0 46%,rgba(0,0,0,0) 54% 100%);
+  background-size:220% 100%;
+  -webkit-background-clip:text;
+  background-clip:text;
+  -webkit-text-fill-color:transparent;
+  animation:maWordIn .95s cubic-bezier(.22,1,.36,1) .2s both;
 }
 /* Eyebrow-stregen foran sidens første etiket trækkes ud fra venstre. */
 html.ma-js #dc-root main > section:first-of-type [data-reveal] > span[aria-hidden="true"]:first-child{
@@ -380,11 +388,13 @@ html.ma-js #dc-root main > section:first-of-type [data-reveal] > span[aria-hidde
    A  Dok      — den nuværende pille, strammes ind ved scroll og glider væk
                  ved scroll ned, tilbage ved scroll op.
    B  Kompakt  — ved scroll foldes menupunkterne sammen til logo, Menu og
-                 Book; hover over dokken folder dem ud igen.
+                 Book; Menu åbner det fulde menuark.
    C  Bjælke   — fuld bredde, gennemsigtig øverst, mørk og frostet efter
                  scroll, en glidende accentstreg under det aktive punkt. */
-header[data-nav]{transition:transform .34s cubic-bezier(.2,.8,.2,1),top .3s cubic-bezier(.2,.8,.2,1);}
-header[data-nav="a"][data-hidden]{transform:translateY(calc(-100% - 20px));}
+/* translate (ikke transform): dokkens indgangsanimation holder transform
+   fast med fill-mode both. */
+header[data-nav]{transition:translate .34s cubic-bezier(.2,.8,.2,1);}
+header[data-nav="a"][data-hidden]{translate:0 calc(-100% - 20px);}
 header[data-nav="a"][data-scrolled] > div{
   background:linear-gradient(180deg,rgba(21,16,9,.86),rgba(10,8,6,.9))!important;
   -webkit-backdrop-filter:blur(14px) saturate(1.2);
@@ -400,10 +410,12 @@ header[data-nav="b"] [data-nav-divider]{
   max-width:760px;
   transition:max-width .42s cubic-bezier(.2,.8,.2,1),opacity .28s ease-out,margin .42s cubic-bezier(.2,.8,.2,1);
 }
-header[data-nav="b"][data-scrolled] > div:not(:hover):not(:focus-within) nav[aria-label="Hovednavigation"],
-header[data-nav="b"][data-scrolled] > div:not(:hover):not(:focus-within) [data-nav-divider]{max-width:0;opacity:0;margin:0 -5px;}
-header[data-nav="b"][data-scrolled] > div:not(:hover):not(:focus-within) [data-nav-menu]{display:inline-flex!important;}
-header[data-nav="b"][data-scrolled] > div:not(:hover):not(:focus-within) a[aria-label="Mike Adelholm — forside"] > span{display:none!important;}
+/* Sammenfoldet: punkterne er væk (også for tastaturet), og Menu åbner
+   det fulde ark. */
+header[data-nav="b"][data-scrolled] nav[aria-label="Hovednavigation"],
+header[data-nav="b"][data-scrolled] [data-nav-divider]{max-width:0;opacity:0;margin:0 -5px;visibility:hidden;transition:max-width .42s cubic-bezier(.2,.8,.2,1),opacity .2s ease-out,margin .42s cubic-bezier(.2,.8,.2,1),visibility 0s linear .42s;}
+header[data-nav="b"][data-scrolled] [data-nav-menu]{display:inline-flex!important;}
+header[data-nav="b"][data-scrolled] a[aria-label="Mike Adelholm — forside"] > span{display:none!important;}
 
 /* C: bjælke i fuld bredde. */
 header[data-nav="c"]{top:0!important;padding:0!important;}
@@ -445,7 +457,7 @@ header[data-nav="c"] [data-nav-pill]{
 header[data-nav="c"] [data-nav-divider]{display:none!important;}
 
 @media (prefers-reduced-motion:reduce){
-  header[data-nav="a"][data-hidden]{transform:none;}
+  header[data-nav="a"][data-hidden]{translate:none;}
   [data-ma-wipe]{clip-path:none;transition:none;}
 }
 

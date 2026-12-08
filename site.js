@@ -108,7 +108,11 @@
       if (reduced || !io) return;
       el.setAttribute('data-ma-wipe', '');
       el.setAttribute('data-ma-kind', 'wipe');
-      io.observe(el);
+      /* Rammen er klippet til nul højde, så observeren ville aldrig se den
+         som synlig — sektionen udenom observeres i stedet. */
+      var host = el.parentElement;
+      host._maDraw = el;
+      io.observe(host);
     });
   }
 
