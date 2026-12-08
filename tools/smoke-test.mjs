@@ -35,6 +35,10 @@ const PAGES = [
   'kontakt.dc.html',
   'privatliv.dc.html',
 ];
+/* Sider i forhåndsvisning (noindex=True i tools/build-meta.py): samme
+   kontrol som PAGES, men de skal have noindex, ingen canonical og må ikke stå
+   i sitemap.xml. Flyttes til PAGES ved lancering. */
+const NOINDEX_PAGES = ['tilbage-til-tung-styrketraening.dc.html'];
 const FRAGMENTS = ['SiteNav.dc.html', 'SiteFooter.dc.html', 'ReviewCarousel.dc.html'];
 
 /* Skabelontekst, der aldrig må nå produktion. */
@@ -70,7 +74,8 @@ async function load(ctx, path) {
 const ctx = await browser.newContext({ viewport: { width: 1280, height: 900 } });
 const internalTargets = new Set();
 
-for (const path of PAGES) {
+for (const path of [...PAGES, ...NOINDEX_PAGES]) {
+  const preview = NOINDEX_PAGES.includes(path);
   const { page, consoleErrors, netErrors, status } = await load(ctx, path);
   if (status !== 200) fail(path, `HTTP ${status}`);
 
@@ -86,11 +91,12 @@ for (const path of PAGES) {
   const title = await page.title();
   if (!title || title.length < 10) fail(path, 'titel mangler');
 
-  const canonical = await page.getAttribute('link[rel=canonical]', 'href').catch(() => null);
-  if (!canonical) fail(path, 'canonical mangler');
-
   const nCanonical = await page.locator('link[rel=canonical]').count();
-  if (nCanonical !== 1) fail(path, `${nCanonical} canonical-tags`);
+  if (preview) {
+    if (nCanonical !== 0) fail(path, 'forhåndsvisning må ikke have canonical');
+    const robots = await page.getAttribute('meta[name=robots]', 'content').catch(() => null);
+    if (!robots || !robots.includes('noindex')) fail(path, 'forhåndsvisning mangler noindex');
+  } else if (nCanonical !== 1) fail(path, `${nCanonical} canonical-tags`);
 
   const nTitle = await page.locator('head title').count();
   if (nTitle !== 1) fail(path, `${nTitle} <title>-tags`);
@@ -184,6 +190,9 @@ for (const path of FRAGMENTS) {
     if (locs.length !== PAGES.length) fail('sitemap.xml', `${locs.length} URL'er (forventet ${PAGES.length})`);
     for (const f of FRAGMENTS) {
       if (locs.some((l) => l.endsWith(f))) fail('sitemap.xml', `fragment med: ${f}`);
+    }
+    for (const f of NOINDEX_PAGES) {
+      if (locs.some((l) => l.endsWith(f))) fail('sitemap.xml', `forhåndsvisning med: ${f}`);
     }
   }
   await page.close();
@@ -477,7 +486,7 @@ for (const [w, h] of SIZES) {
 /* ── 8. axe-core, hvis den er installeret ── */
 if (AXE) {
   const page = await ctx.newPage();
-  for (const path of PAGES) {
+  for (const path of [...PAGES, ...NOINDEX_PAGES]) {
     await page.goto(`${BASE}/${path}`, { waitUntil: 'networkidle' });
     await page.waitForSelector('#dc-root main, #dc-root footer');
     /* Vent på, at reveal-overgangene er færdige: axe måler farven midt i en
@@ -508,4 +517,4 @@ if (failures.length) {
   for (const f of failures) console.error('  ✗ ' + f);
   process.exit(1);
 }
-console.log(`\n✓ ${PAGES.length} sider, ${FRAGMENTS.length} fragmenter, ${internalTargets.size} interne links — alt grønt.`);
+console.log(`\n✓ ${PAGES.length} sider + ${NOINDEX_PAGES.length} forhåndsvisning, ${FRAGMENTS.length} fragmenter, ${internalTargets.size} interne links — alt grønt.`);

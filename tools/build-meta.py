@@ -183,6 +183,25 @@ PAGES = {
              "rettigheder du har.",
         priority="0.3",
     ),
+    # Guide under Viden. Endnu ikke godkendt af Mike, derfor noindex=True:
+    # ingen canonical, robots noindex, ikke i sitemap.xml, og ingen Article/
+    # forfatter i JSON-LD (der er bevidst intet "reviewed").
+    # LANCERING, når Mike har godkendt tekst, foto og kontaktveje:
+    #   1. Fjern noindex=True herunder (giver canonical, index og sitemap).
+    #   2. Tilføj reviewed="ÅÅÅÅ-MM-DD" (godkendelsesdatoen) → Article med
+    #      Mike som forfatter, og vis samme dato + "Skrevet af" synligt på siden.
+    #   3. Flyt siden fra NOINDEX_PAGES til PAGES i tools/smoke-test.mjs.
+    #   4. npm run build && npm test.
+    "tilbage-til-tung-styrketraening.dc.html": dict(
+        slug="tilbage-til-tung-styrketraening.dc.html",
+        nav="Tilbage til tung styrketræning",
+        parent="viden.dc.html",
+        title="Tilbage til tung styrketræning | Mike Adelholm",
+        desc="Vil du tilbage til squat, bænkpres eller dødløft efter smerter, en skade eller "
+             "en pause? Se, hvordan fysioterapeut Mike Adelholm griber et forløb an.",
+        noindex=True,
+        priority="0.6",
+    ),
 }
 
 # Implementeringsfragmenter. De hentes af dc-runtimet med fetch() og skal derfor
@@ -264,10 +283,14 @@ def jsonld(page: str, meta: dict) -> list[dict]:
             ],
         })
     else:
+        trail = [("Forside", BASE_URL)]
+        if meta.get("parent"):
+            parent = PAGES[meta["parent"]]
+            trail.append((parent["nav"], page_url(parent["slug"])))
+        trail.append((meta["nav"], page_url(meta["slug"])))
         crumbs = [
-            {"@type": "ListItem", "position": 1, "name": "Forside", "item": BASE_URL},
-            {"@type": "ListItem", "position": 2, "name": meta["nav"],
-             "item": page_url(meta["slug"])},
+            {"@type": "ListItem", "position": i, "name": name, "item": item}
+            for i, (name, item) in enumerate(trail, start=1)
         ]
         graph: list[dict] = [{
             "@type": "BreadcrumbList",
@@ -340,8 +363,16 @@ def build_head(page: str, meta: dict, page_style: str) -> str:
         f'<meta http-equiv="Content-Security-Policy" content="{esc(CSP)}">',
         f"<title>{esc(title)}</title>",
         f'<meta name="description" content="{esc(desc)}">',
-        f'<link rel="canonical" href="{esc(url)}">',
-        '<meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1">',
+    ]
+    if meta.get("noindex"):
+        # Forhåndsvisning, ikke godkendt: ingen canonical, ikke i søgeresultater.
+        lines.append('<meta name="robots" content="noindex,follow">')
+    else:
+        lines += [
+            f'<link rel="canonical" href="{esc(url)}">',
+            '<meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1">',
+        ]
+    lines += [
         '<meta name="theme-color" content="#080706">',
         '<meta name="color-scheme" content="dark light">',
         "",
@@ -510,6 +541,8 @@ def build_token_bundle() -> None:
 def build_sitemap() -> None:
     urls = []
     for meta in PAGES.values():
+        if meta.get("noindex"):
+            continue
         urls.append(
             "  <url>\n"
             f"    <loc>{esc(page_url(meta['slug']))}</loc>\n"

@@ -35,6 +35,7 @@ const PAGES = [
   'viden.dc.html',
   'kontakt.dc.html',
   'privatliv.dc.html',
+  'tilbage-til-tung-styrketraening.dc.html',
 ];
 
 const MARK_START = '<div id="dc-prerender">';

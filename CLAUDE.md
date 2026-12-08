@@ -56,6 +56,18 @@ og ikonet som stort vandmærke. Nye tal kræver bekræftede fakta.
 `.ma-faq__a`. Udseende i `components.css`, folde-animationen i `site.js` — nye
 FAQ'er får det hele ved at bruge samme markup.
 
+**Guides (2026-12-08):** længere tekster om ét spørgsmål ligger som egne sider
+under Viden — aldrig som menupunkt. Brødkrumme Forside → Viden → guide
+(`parent="viden.dc.html"` i build-meta), nav-markering "viden", og et kort i Videns
+"Emner"-sektion. Første guide: `tilbage-til-tung-styrketraening.dc.html` med
+"Broen" (forsidens trin-rejse med tre kort; grøn prik = Smerter, blå = Styrke, kun
+endepunkterne er farvede). Siden er **noindex-forhåndsvisning** (`noindex=True`
+i build-meta: ingen canonical, ikke i sitemap, ingen Article/forfatter; testes
+via `NOINDEX_PAGES` i smoke-test). Lanceringstrin står som kommentar ved siden i
+`tools/build-meta.py`. `assets/ig-squat.jpg` er et Instagram-thumbnail (Side
+Bends med tekst) — brug det ikke som squat-foto.
+`kontakt.dc.html#spoerg-mig-foerst`: enkel mailto-vej før de tre trin (ingen formular).
+
 ## Værktøjer i tools/
 `build-meta.py` (head, tokens/bundle.css, sitemap.xml, robots.txt — idempotent) ·
 `prerender.mjs` (Chromium → statisk DOM i filen) · `build-images.mjs` (AVIF/WebP) ·
