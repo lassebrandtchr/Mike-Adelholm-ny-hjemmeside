@@ -370,7 +370,7 @@ def build_head(page: str, meta: dict, page_style: str) -> str:
     else:
         lines += [
             f'<link rel="canonical" href="{esc(url)}">',
-            '<meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1">',
+            '<meta name="robots" content="noindex,follow">',
         ]
     lines += [
         '<meta name="theme-color" content="#080706">',
