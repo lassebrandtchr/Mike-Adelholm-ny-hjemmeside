@@ -16,7 +16,7 @@ pre-renderet, så indholdet er der med det samme — også uden JavaScript.
 | Farver, skrift, afstande | `_ds/…/tokens/` |
 | Fælles regler for de importerede fragmenter | `_ds/…/components.css` |
 
-Oplysninger, der mangler, før siden er færdig, står i **[NEEDS_INPUT.md](NEEDS_INPUT.md)**.
+Oplysninger, der mangler, før siden er færdig, står i ejerens private noter.
 
 ## Efter en ændring
 

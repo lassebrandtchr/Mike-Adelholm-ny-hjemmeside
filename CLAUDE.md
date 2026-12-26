@@ -90,7 +90,7 @@ med mus og tastatur, no-JS, reduced-motion, 320-1920 px, kontrast, axe-core)
 
 ## Regler
 - Anmeldelser må kun ligge i `site-config.js` med dateret samtykke.
-- Manglende oplysninger står i `NEEDS_INPUT.md` — udfyld dem, opfind dem ikke.
+- Manglende oplysninger står i ejerens private noter — udfyld dem, opfind dem ikke.
 - Eget domæne: ret `SITE_ORIGIN` og `BASE_PATH` i `tools/build-meta.py`, kør build.
 - `.claude/`, `.impeccable/` og `deploy.command` er gitignored med vilje.
 
